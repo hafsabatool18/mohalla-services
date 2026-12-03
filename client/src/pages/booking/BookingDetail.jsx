@@ -12,6 +12,7 @@ import ReviewForm from '../../components/ReviewForm';
 import FormField from '../../components/FormField';
 import Button from '../../components/Button';
 import Modal from '../../components/Modal';
+import ConfirmModal from '../../components/ConfirmModal';
 import Loader from '../../components/Loader';
 
 const BookingDetail = () => {
@@ -23,6 +24,7 @@ const BookingDetail = () => {
   const [reason, setReason] = useState('');
   const [reasonError, setReasonError] = useState('');
   const [saving, setSaving] = useState(false);
+  const [confirmFor, setConfirmFor] = useState(null);   // 'cancelled' ya 'rejected'
 
   const change = async (status, why = '') => {
     setSaving(true);
@@ -40,8 +42,11 @@ const BookingDetail = () => {
   };
 
   // cancel aur reject par pehle wajah poochho, baaki seedha
-  const onAction = (status) => (status === 'cancelled' || status === 'rejected' ? setReasonFor(status) : change(status));
 
+  const onAction = (status) => {
+  if (status === 'cancelled' || status === 'rejected') setConfirmFor(status);   // pehle "Are you sure?"
+  else change(status);
+};
   const submitReason = (e) => {
     e.preventDefault();
     if (reasonFor === 'rejected' && !reason.trim()) return setReasonError('Please give a reason');
@@ -111,7 +116,12 @@ const BookingDetail = () => {
           )}
         </div>
       )}
-
+      <ConfirmModal
+        open={!!confirmFor}
+        message={confirmFor === 'rejected' ? 'Do you really want to reject this booking?' : 'Do you really want to cancel this booking?'}
+        onCancel={() => setConfirmFor(null)}
+        onConfirm={() => { setReasonFor(confirmFor); setConfirmFor(null); }}
+      />
       <Modal open={!!reasonFor} title={reasonFor === 'rejected' ? 'Reject booking' : 'Cancel booking'}
         onClose={() => { setReasonFor(null); setReason(''); setReasonError(''); }}>
         <form onSubmit={submitReason} noValidate className='space-y-3'>
