@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import useFetch from '../../hooks/useFetch';
+import { useAuth } from '../../context/AuthContext';
+import { greeting } from '../../utils/greeting';
 import { getProviderBookings, updateBookingStatus } from '../../services/bookingService';
 import { getMyProfile } from '../../services/providerService';
 import { getProviderReviews } from '../../services/trustService';
@@ -22,6 +24,7 @@ const groups = {
 const tabNames = [['requests', 'Requests'], ['active', 'Active jobs'], ['history', 'History'], ['reviews', 'My reviews']];
 
 const ProviderDashboard = () => {
+  const { user } = useAuth();
   const [tab, setTab] = useState('requests');
   const [rejecting, setRejecting] = useState(null);
   const [reason, setReason] = useState('');
@@ -62,21 +65,38 @@ const ProviderDashboard = () => {
 
   if (bookings.loading || profile.loading) return <Loader />;
   const p = profile.data;
+  const doneJobs = list.filter((b) => b.status === 'confirmed').length;
 
   return (
     <div className='space-y-4'>
-      <h1 className='text-2xl font-bold'>Provider dashboard</h1>
+      <div className='dash-hero dash-hero-provider fade-up'>
+        <div className='flex items-center gap-4'>
+          <div className='avatar'>{user.name[0]}</div>
+          <div>
+            <p className='text-sm hero-sub'>{greeting()},</p>
+            <h1 className='text-2xl font-bold'>{user.name}</h1>
+            <p className='text-sm hero-sub'>{p ? `${p.category.name} \u00B7 ${p.city.name} \u00B7 Rs ${p.price}` : 'Provider'}</p>
+          </div>
+        </div>
+        <div className='flex flex-wrap items-center gap-2'>
+          {p && <StatusBadge status={p.verificationStatus} />}
+          <Link to='/provider/profile' className='btn btn-light'>&#9999;&#65039; Edit profile</Link>
+          <Link to='/profile' className='btn btn-light-outline'>&#128100; My account</Link>
+        </div>
+      </div>
+
       {p && p.verificationStatus !== 'approved' && (
         <div className='alert alert-warning' role='status'>
           Your profile is {p.verificationStatus}. You will receive requests after approval. <Link to='/provider/profile' className='link'>View profile</Link>
         </div>
       )}
 
-      <div className='grid gap-3 grid-cols-2 md:grid-cols-4'>
-        <div className='card bg-base-100 shadow p-4'><div className='text-2xl font-bold'>{count('requests')}</div><div className='text-sm'>New requests</div></div>
-        <div className='card bg-base-100 shadow p-4'><div className='text-2xl font-bold'>{count('active')}</div><div className='text-sm'>Active jobs</div></div>
-        <div className='card bg-base-100 shadow p-4'><div className='text-2xl font-bold'>{list.filter((b) => b.status === 'confirmed').length}</div><div className='text-sm'>Completed jobs</div></div>
-        <div className='card bg-base-100 shadow p-4'><div className='text-2xl font-bold'>{p?.avgRating || 'New'}</div><div className='text-sm'>Rating</div></div>
+      <div className='stat-grid fade-up-2'>
+        <div className='stat-card stat-amber'><span className='stat-icon'>&#128236;</span><span><span className='stat-num block'>{count('requests')}</span><span className='stat-label'>New requests</span></span></div>
+        <div className='stat-card stat-blue'><span className='stat-icon'>&#128295;</span><span><span className='stat-num block'>{count('active')}</span><span className='stat-label'>Active jobs</span></span></div>
+        <div className='stat-card stat-green'><span className='stat-icon'>&#9989;</span><span><span className='stat-num block'>{doneJobs}</span><span className='stat-label'>Completed jobs</span></span></div>
+        <div className='stat-card stat-purple'><span className='stat-icon'>&#11088;</span><span><span className='stat-num block'>{p?.avgRating || 'New'}</span><span className='stat-label'>Rating</span></span></div>
+        <div className='stat-card stat-teal'><span className='stat-icon'>&#128176;</span><span><span className='stat-num block'>Rs {doneJobs * (p?.price || 0)}</span><span className='stat-label'>Est. earnings (jobs x rate)</span></span></div>
       </div>
 
       <div role='tablist' className='tabs tabs-boxed w-fit max-w-full overflow-x-auto'>

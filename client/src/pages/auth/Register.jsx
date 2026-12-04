@@ -35,7 +35,7 @@ const Register = () => {
       const { name, email, phone, password } = form;
       await register({ name, email, phone, password });
       toast.success('Account created');
-      navigate('/');
+      navigate('/dashboard');
     } catch (err) {
       toast.error(err.response?.data?.message || 'Registration failed');
     } finally {

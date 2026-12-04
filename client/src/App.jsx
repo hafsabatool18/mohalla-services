@@ -17,6 +17,7 @@ import ProviderRegister from './pages/providers/ProviderRegister';
 import ProviderEditProfile from './pages/providers/ProviderEditProfile';
 import BookingForm from './pages/booking/BookingForm';
 import MyBookings from './pages/booking/MyBookings';
+import CustomerDashboard from './pages/customer/CustomerDashboard';
 import BookingDetail from './pages/booking/BookingDetail';
 import ProviderDashboard from './pages/booking/ProviderDashboard';
 import ComplaintForm from './pages/trust/ComplaintForm';
@@ -54,6 +55,7 @@ const App = () => (
 
       {/* Sirf customer */}
       <Route element={<ProtectedRoute roles={['customer']} />}>
+        <Route path='/dashboard' element={<CustomerDashboard />} />
         <Route path='/book/:providerId' element={<BookingForm />} />
         <Route path='/bookings' element={<MyBookings />} />
       </Route>

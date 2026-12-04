@@ -32,7 +32,7 @@ const Login = () => {
     try {
       const user = await login(form.email, form.password);
       toast.success(`Welcome ${user.name}`);
-      const home = { admin: '/admin', provider: '/provider/dashboard', customer: '/' };
+      const home = { admin: '/admin', provider: '/provider/dashboard', customer: '/dashboard' };
       // protected page se aaya tha to wapas wahin, warna role ka home
       navigate(location.state?.from?.pathname || home[user.role], { replace: true });
     } catch (err) {
@@ -50,7 +50,7 @@ const Login = () => {
       <Button type='submit' loading={loading} className='w-full'>Login</Button>
       <Link to='/reset-password' className='link text-sm'>Forgot password?</Link>
       <p className='text-sm'>New here? <Link to='/register' className='link'>Create an account</Link></p>
-      <p className='text-xs text-gray-600'>Demo: customer@mohalla.pk / 123456</p>
+      <p className='text-xs text-gray-600'>Demo: customer@mohalla.pk, provider@mohalla.pk, admin@mohalla.pk (password 123456)</p>
     </form>
   );
 };
