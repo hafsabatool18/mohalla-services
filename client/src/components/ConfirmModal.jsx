@@ -1,4 +1,3 @@
-// ConfirmModal.jsx
 import Button from './Button';
 
 const ConfirmModal = ({ open, message, onConfirm, onCancel, loading = false, confirmText = 'Yes, continue', cancelText = 'Cancel' }) => {

@@ -7,7 +7,7 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // page refresh par token se user dobara laana (login state localStorage se)
+  // Restore the signed-in user from the saved token after a page refresh.
   useEffect(() => {
     if (!localStorage.getItem('token')) { setLoading(false); return; }
     getMe()
@@ -32,5 +32,5 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
-// custom hook: kisi bhi component mein const { user } = useAuth()
+// Read the authentication context from any component.
 export const useAuth = () => useContext(AuthContext);

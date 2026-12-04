@@ -20,11 +20,11 @@ const BookingDetail = () => {
   const { user } = useAuth();
   const { data: b, loading, error, reload } = useFetch(() => getBookingById(id), [id]);
   const rev = useFetch(() => getBookingReview(id), [id]);
-  const [reasonFor, setReasonFor] = useState(null);     // 'cancelled' ya 'rejected'
+  const [reasonFor, setReasonFor] = useState(null);     // The status requiring a reason.
   const [reason, setReason] = useState('');
   const [reasonError, setReasonError] = useState('');
   const [saving, setSaving] = useState(false);
-  const [confirmFor, setConfirmFor] = useState(null);   // 'cancelled' ya 'rejected'
+  const [confirmFor, setConfirmFor] = useState(null);   // The status awaiting confirmation.
 
   const change = async (status, why = '') => {
     setSaving(true);
@@ -41,10 +41,10 @@ const BookingDetail = () => {
     }
   };
 
-  // cancel aur reject par pehle wajah poochho, baaki seedha
+  // Ask for confirmation before cancelling or rejecting a booking.
 
   const onAction = (status) => {
-  if (status === 'cancelled' || status === 'rejected') setConfirmFor(status);   // pehle "Are you sure?"
+  if (status === 'cancelled' || status === 'rejected') setConfirmFor(status);
   else change(status);
 };
   const submitReason = (e) => {
@@ -57,7 +57,7 @@ const BookingDetail = () => {
   if (loading) return <Loader />;
   if (error) return <div className='text-center py-10'><p className='text-error'>{error}</p><Link to='/' className='link'>Back to Home</Link></div>;
 
-  const actor = user.role === 'customer' ? 'customer' : user.role === 'provider' ? 'provider' : null;   // admin sirf dekhta hai
+  const actor = user.role === 'customer' ? 'customer' : user.role === 'provider' ? 'provider' : null;   // Admins can view but not change booking status.
   const actions = actor ? nextActions(b.status, actor) : [];
   const review = rev.data;
 

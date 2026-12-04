@@ -1,4 +1,4 @@
-// as='input' (default), 'select' ya 'textarea'
+// The field can render an input (default), select, or textarea.
 const FormField = ({ label, name, type = 'text', as: Tag = 'input', error, children, ...rest }) => {
   const id = `field-${name}`;
   const cls = Tag === 'input' ? 'input' : Tag;

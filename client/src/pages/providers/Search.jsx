@@ -17,12 +17,12 @@ const Search = () => {
   const [cities, setCities] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {                             // dropdowns ek dafa
+  useEffect(() => {                             // Load filter options once.
     getCategories().then(setCategories);
     getCities().then(setCities);
   }, []);
 
-  useEffect(() => {                             // filter badle to dobara search
+  useEffect(() => {                             // Reload results when filters change.
     setLoading(true);
     getProviders(Object.fromEntries(params))
       .then(setData)
@@ -33,7 +33,7 @@ const Search = () => {
   const updateFilter = (key, value) => {
     const next = new URLSearchParams(params);
     if (value) next.set(key, value); else next.delete(key);
-    if (key !== 'page') next.set('page', 1);    // filter badle to page 1 par
+    if (key !== 'page') next.set('page', 1);    // Reset pagination when a filter changes.
     setParams(next, { replace: true });
   };
 

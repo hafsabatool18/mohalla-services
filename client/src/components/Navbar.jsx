@@ -4,12 +4,13 @@ import { useAuth } from '../context/AuthContext';
 import { dashboardPath } from '../utils/greeting';
 import NotificationBell from './NotificationBell';
 import ConfirmModal from './ConfirmModal';
+import ThemeToggle from './ThemeToggle';
 
 const links = [
   { to: '/', label: 'Home' }, { to: '/search', label: 'Find a Provider' },
-  { to: '/about', label: 'About' }, { to: '/contact', label: 'Contact' }, { to: '/help', label: 'Help' },
+  { to: '/about', label: 'About' }, { to: '/contact', label: 'Contact' }, { to: '/help', label: 'FAQs' },
 ];
-// role ke hisaab se extra link (provider aur admin ke liye sirf Dashboard kaafi hai)
+// Add role-specific navigation links when needed.
 const roleExtra = {
   customer: [{ to: '/bookings', label: 'My Bookings' }],
   provider: [],
@@ -20,13 +21,13 @@ const linkClass = ({ isActive }) =>
 
 const Navbar = () => {
   const [open, setOpen] = useState(false); 
-  const [askLogout, setAskLogout] = useState(false);      // mobile menu khula ya band
+  const [askLogout, setAskLogout] = useState(false);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const close = () => setOpen(false);
   const handleLogout = () => { setAskLogout(false); logout(); close(); navigate('/'); };
 
-  // login ke baad: Dashboard sabse pehle, phir baqi links, aakhir mein Profile
+  // Place the dashboard first and the profile link last for signed-in users.
   const items = user
     ? [{ to: dashboardPath[user.role], label: 'Dashboard' }, ...links, ...roleExtra[user.role], { to: '/profile', label: 'Profile' }]
     : links;
@@ -49,6 +50,7 @@ const Navbar = () => {
         <Link to='/' className='brand'><span className='brand-logo'>&#127968;</span>Mohalla Services</Link>
         <ul className='hidden md:flex items-center gap-5'>{menu}</ul>
         <div className='flex items-center gap-2'>
+          <ThemeToggle />
           {user && <NotificationBell />}
           <ul className='hidden md:flex items-center gap-3'>{auth}</ul>
           <button type='button' className='md:hidden btn btn-ghost' aria-label='Toggle menu'

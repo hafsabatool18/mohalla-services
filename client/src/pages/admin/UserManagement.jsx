@@ -11,7 +11,7 @@ import Loader from '../../components/Loader';
 const UserManagement = () => {
   const [search, setSearch] = useState('');
   const [role, setRole] = useState('');
-  const [target, setTarget] = useState(null);       // jis user par action hona hai
+  const [target, setTarget] = useState(null);       // User selected for an action.
   const [saving, setSaving] = useState(false);
   const { data, loading, error, reload } = useFetch(() => getUsers({ search, role }), [search, role]);
 

@@ -19,7 +19,7 @@ const ReviewForm = ({ bookingId, onDone }) => {
     try {
       await createReview({ bookingId, rating, comment });
       toast.success('Thanks for your review');
-      onDone?.();                                  // parent (BookingDetail) review dobara mangwata hai
+      onDone?.();
     } catch (err) {
       toast.error(err.response?.data?.message || 'Could not submit review');
     } finally {

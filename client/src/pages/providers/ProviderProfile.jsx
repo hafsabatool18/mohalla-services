@@ -16,7 +16,7 @@ const ProviderProfile = () => {
   const revs = useFetch(() => getProviderReviews(id), [id]);
 
   const handleBook = () => {
-    // login nahi to Login par bhejo, login ke baad wapas booking page par
+    // Send signed-out visitors to login and return them here afterward.
     if (!user) return navigate('/login', { state: { from: { pathname: `/book/${id}` } } });
     navigate(`/book/${id}`);
   };

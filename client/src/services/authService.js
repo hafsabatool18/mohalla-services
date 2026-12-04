@@ -2,7 +2,7 @@ import api from './api';
 import * as mock from '../mock/data';
 import { USE_MOCK, delay, fail, mockUser, uid } from './helpers';
 
-const safe = ({ password, ...u }) => u;   // password kabhi wapas nahi
+const safe = ({ password, ...u }) => u; // Never return the password.
 
 export const loginUser = async (email, password) => {
   if (USE_MOCK) {
