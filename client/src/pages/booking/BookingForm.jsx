@@ -8,7 +8,7 @@ import FormField from '../../components/FormField';
 import Button from '../../components/Button';
 import Loader from '../../components/Loader';
 
-// datetime-local ko 'abhi' ki local value chahiye
+// Format a local value for the datetime-local input.
 const nowLocal = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
 
 const BookingForm = () => {
@@ -41,7 +41,7 @@ const BookingForm = () => {
       toast.success('Booking request sent');
       navigate('/bookings');
     } catch (err) {
-      toast.error(err.response?.data?.message || 'Could not create booking');   // form bhara rehta hai
+      toast.error(err.response?.data?.message || 'Could not create booking');
     } finally {
       setSaving(false);
     }

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-// fetcher: ek function jo promise deta hai. deps: kab dobara chalana hai (useEffect ki dependency)
+// Re-run the request when one of the supplied dependencies changes.
 const useFetch = (fetcher, deps = []) => {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);

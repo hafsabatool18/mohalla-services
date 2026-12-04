@@ -1,4 +1,4 @@
-// status: { agla_status: kaun_kar_sakta_hai }
+// Map each current status to allowed next statuses and their actors.
 export const TRANSITIONS = {
   pending: { accepted: 'provider', rejected: 'provider', cancelled: 'customer' },
   accepted: { in_progress: 'provider' },
@@ -8,7 +8,7 @@ export const TRANSITIONS = {
 
 export const canTransition = (from, to, actor) => TRANSITIONS[from]?.[to] === actor;
 
-// is status mein is actor ke kaun se buttons dikhne chahiye
+// Return the actions available to this actor for the current status.
 export const nextActions = (status, actor) =>
   Object.entries(TRANSITIONS[status] || {}).filter(([, who]) => who === actor).map(([to]) => to);
 

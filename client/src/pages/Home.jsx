@@ -31,14 +31,6 @@ const forProvider = [
   'Build your name with real ratings and reviews',
   'Watch requests, active jobs and rating on your dashboard',
 ];
-const features = [
-  { icon: '\u2705', title: 'Verified providers', text: 'Every provider is checked by an admin before they appear in search.' },
-  { icon: '\u{1F4B0}', title: 'Clear prices', text: 'See each provider\u2019s rate up front. No surprises later.' },
-  { icon: '\u{1F4CD}', title: 'Status tracking', text: 'Follow every booking from request to confirmation.' },
-  { icon: '\u{1F514}', title: 'Instant notifications', text: 'Get alerts when a booking changes, with an unread counter.' },
-  { icon: '\u2B50', title: 'Honest reviews', text: 'Only customers with a confirmed job can review, so ratings are real.' },
-  { icon: '\u{1F512}', title: 'Privacy first', text: 'The provider\u2019s phone is shared only after they accept your request.' },
-];
 const adminItems = [
   { icon: '\u{1F6E1}\uFE0F', title: 'Provider verification', text: 'Approve or reject providers after checking their CNIC.' },
   { icon: '\u{1F6A9}', title: 'Complaint handling', text: 'Complaints are reviewed and resolved with a note.' },
@@ -59,12 +51,12 @@ const Home = () => {
     const q = new URLSearchParams();
     if (category) q.set('category', category);
     if (city) q.set('city', city);
-    navigate(`/search?${q}`);                 // Search page par filters pehle se lage
+    navigate(`/search?${q}`);                 // Open search with the selected filters.
   };
 
   return (
     <div>
-      {/* 1. Hero + search */}
+      {/* Hero and search */}
       <section className='hero'>
         <span className='hero-float' style={{ top: '18%', left: '8%' }}>&#128295;</span>
         <span className='hero-float' style={{ top: '55%', left: '4%' }}>&#9889;</span>
@@ -94,7 +86,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 2. Popular services */}
+      {/* Popular services */}
       {(cats.data || []).length > 0 && (
         <section className='section'>
           <p className='eyebrow'>Services</p>
@@ -110,7 +102,7 @@ const Home = () => {
         </section>
       )}
 
-      {/* 3. How it works */}
+      {/* How it works */}
       <section className='section-alt'>
         <div className='section'>
           <p className='eyebrow'>How it works</p>
@@ -136,7 +128,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 4. Customer side vs provider side */}
+      {/* Customer and provider features */}
       <section className='section'>
         <p className='eyebrow'>Two sides, one app</p>
         <h2 className='section-title'>Made for customers and providers</h2>
@@ -157,25 +149,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 5. Why this app */}
-      <section className='section-alt'>
-        <div className='section'>
-          <p className='eyebrow'>Why Mohalla Services</p>
-          <h2 className='section-title'>Built on trust</h2>
-          <p className='section-sub'>Features that make hiring someone for your home feel safe.</p>
-          <div className='feature-grid'>
-            {features.map((f) => (
-              <div key={f.title} className='feature-card'>
-                <div className='feature-ico'>{f.icon}</div>
-                <h3>{f.title}</h3>
-                <p>{f.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 6. Admin side */}
+      {/* Admin features */}
       <section className='admin-band'>
         <div className='section'>
           <p className='eyebrow'>Behind the scenes</p>
@@ -193,7 +167,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 7. Call to action */}
+      {/* Final call to action */}
       <section className='section'>
         <div className='cta'>
           <h2>Ready to get started?</h2>

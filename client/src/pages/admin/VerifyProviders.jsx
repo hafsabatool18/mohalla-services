@@ -14,7 +14,7 @@ const tabs = ['pending', 'approved', 'rejected'];
 const VerifyProviders = () => {
   const [status, setStatus] = useState('pending');
   const { data, loading, error, reload } = useFetch(() => getProvidersForAdmin(status), [status]);
-  const [viewing, setViewing] = useState(null);       // CNIC dekhne wala provider
+  const [viewing, setViewing] = useState(null);       // Provider whose identity document is open.
   const [approving, setApproving] = useState(null);
   const [rejecting, setRejecting] = useState(null);
   const [reason, setReason] = useState('');

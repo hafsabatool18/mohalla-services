@@ -2,7 +2,7 @@ import api from './api';
 import * as mock from '../mock/data';
 import { USE_MOCK, delay, fail, mockUser, mockUserId, uid } from './helpers';
 
-// provider ki average rating dobara nikalna
+// Recalculate the provider's average rating after a review change.
 const recalc = (providerId) => {
   const p = mock.providers.find((x) => x._id === providerId);
   const mine = mock.reviews.filter((r) => r.provider === providerId);
@@ -12,7 +12,7 @@ const recalc = (providerId) => {
 const myNotes = () => mock.notifications.filter((n) => n.user === mockUserId());
 const newest = (list) => [...list].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
-// ---------- notifications ----------
+// Notifications.
 export const getNotifications = async () =>
   USE_MOCK ? delay(newest(myNotes())) : (await api.get('/notifications')).data.data;
 
@@ -36,7 +36,7 @@ export const markAllRead = async () => {
   return (await api.patch('/notifications/read-all')).data;
 };
 
-// ---------- reviews ----------
+// Reviews.
 export const createReview = async ({ bookingId, rating, comment }) => {
   if (USE_MOCK) {
     const b = mock.bookings.find((x) => x._id === bookingId);
@@ -59,13 +59,13 @@ export const getProviderReviews = async (providerId) =>
     ? delay(newest(mock.reviews.filter((r) => r.provider === providerId)))
     : (await api.get(`/reviews/provider/${providerId}`)).data.data;
 
-// is booking ka review (nahi hai to null)
+// Return this booking's review, or null when it has none.
 export const getBookingReview = async (bookingId) =>
   USE_MOCK
     ? delay(mock.reviews.find((r) => r.booking === bookingId) || null)
     : api.get(`/reviews/booking/${bookingId}`).then((r) => r.data.data).catch(() => null);
 
-// admin
+// Admin review operations.
 export const getAllReviews = async () => {
   if (USE_MOCK) {
     return delay(newest(mock.reviews).map((r) => {
@@ -86,7 +86,7 @@ export const deleteReview = async (id) => {
   return (await api.delete(`/reviews/${id}`)).data;
 };
 
-// ---------- complaints ----------
+// Complaints.
 export const createComplaint = async ({ bookingId, subject, description }) => {
   if (USE_MOCK) {
     const u = mockUser();
@@ -120,7 +120,7 @@ export const updateComplaint = async (id, { status, resolutionNote }) => {
   return (await api.patch(`/complaints/${id}`, { status, resolutionNote })).data.data;
 };
 
-// ---------- admin dashboard ----------
+// Admin dashboard statistics.
 export const getStats = async () => {
   if (USE_MOCK) {
     const bookingsByStatus = {};

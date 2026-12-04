@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { dashboardPath } from '../utils/greeting';
 
-const TAGLINE = 'Trusted help, right in your mohalla.';   // yahan apna jumla likh do
+const TAGLINE = 'Trusted help, right in your mohalla.';
 
 const Item = ({ to, icon, children }) => (
   <li><Link to={to}><span className='footer-ico' aria-hidden='true'>{icon}</span>{children}</Link></li>
@@ -32,7 +32,7 @@ const Footer = () => {
           <h4>Support</h4>
           <ul className='footer-links'>
             <Item to='/contact' icon='&#9993;&#65039;'>Contact</Item>
-            <Item to='/help' icon='&#10067;'>Help</Item>
+            <Item to='/help' icon='&#10067;'>FAQs</Item>
             <Item to='/provider/register' icon='&#128736;&#65039;'>Become a provider</Item>
           </ul>
         </div>
@@ -56,7 +56,7 @@ const Footer = () => {
         </div>
       </div>
       <div className='footer-bottom'>
-        &copy; {new Date().getFullYear()} Mohalla Services &middot; Web Frameworks project
+        &copy; {new Date().getFullYear()} Mohalla Services &middot; Made in Pakistan
       </div>
     </footer>
   );

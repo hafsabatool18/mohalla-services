@@ -5,7 +5,7 @@ import ProtectedRoute from './routes/ProtectedRoute';
 import Home from './pages/Home';
 import About from './pages/About';
 import Contact from './pages/Contact';
-import Help from './pages/Help';
+import FAQs from './pages/FAQs';
 import NotFound from './pages/NotFound';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
@@ -33,11 +33,11 @@ import ReviewModeration from './pages/admin/ReviewModeration';
 const App = () => (
   <Routes>
     <Route element={<MainLayout />}>
-      {/* Public */}
+      {/* Public routes */}
       <Route path='/' element={<Home />} />
       <Route path='/about' element={<About />} />
       <Route path='/contact' element={<Contact />} />
-      <Route path='/help' element={<Help />} />
+      <Route path='/help' element={<FAQs />} />
       <Route path='/login' element={<Login />} />
       <Route path='/register' element={<Register />} />
       <Route path='/reset-password/:token?' element={<ResetPassword />} />
@@ -45,7 +45,7 @@ const App = () => (
       <Route path='/providers/:id' element={<ProviderProfile />} />
       <Route path='/provider/register' element={<ProviderRegister />} />
 
-      {/* Koi bhi logged-in user */}
+      {/* Any authenticated user */}
       <Route element={<ProtectedRoute />}>
         <Route path='/profile' element={<Profile />} />
         <Route path='/notifications' element={<NotificationList />} />
@@ -53,7 +53,7 @@ const App = () => (
         <Route path='/complaints/new' element={<ComplaintForm />} />
       </Route>
 
-      {/* Sirf customer */}
+      {/* Customer only */}
       <Route element={<ProtectedRoute roles={['customer']} />}>
         <Route path='/dashboard' element={<CustomerDashboard />} />
         <Route path='/book/:providerId' element={<BookingForm />} />
@@ -61,7 +61,7 @@ const App = () => (
       </Route>
     </Route>
 
-    {/* Provider aur admin: sidebar layout */}
+    {/* Provider and admin dashboard layout */}
     <Route element={<DashboardLayout />}>
       <Route element={<ProtectedRoute roles={['provider']} />}>
         <Route path='/provider/dashboard' element={<ProviderDashboard />} />
@@ -78,7 +78,7 @@ const App = () => (
       </Route>
     </Route>
 
-    {/* Teacher ki shart: ghalat URL par 404 page */}
+    {/* Show the not-found page for unmatched routes */}
     <Route path='*' element={<NotFound />} />
   </Routes>
 );

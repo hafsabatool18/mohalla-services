@@ -13,7 +13,7 @@ const NotificationBell = () => {
   useEffect(() => {
     refresh();
     const t = setInterval(refresh, 30000);
-    return () => clearInterval(t);                 // cleanup
+    return () => clearInterval(t);
   }, []);
 
   const toggle = async () => {

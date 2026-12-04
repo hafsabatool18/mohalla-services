@@ -2,7 +2,7 @@ import api from './api';
 import * as mock from '../mock/data';
 import { USE_MOCK, delay, fail, mockUserId, uid } from './helpers';
 
-// public API provider ka CNIC aur phone nahi dikhati
+// Public provider responses omit sensitive identity and phone details.
 const pub = ({ cnicNumber, cnicImage, user, ...p }) => ({ ...p, user: { _id: user._id, name: user.name } });
 const userActive = (p) => mock.users.find((u) => u._id === p.user._id)?.isActive;
 const visible = (p) => p.verificationStatus === 'approved' && userActive(p);
@@ -60,7 +60,7 @@ export const registerProvider = async (fd) => {
     const { password, ...safe } = user;
     return delay({ token: `mock-${user._id}`, user: safe });
   }
-  return (await api.post('/providers/register', fd)).data.data;   // axios FormData ko khud multipart bana deta hai
+  return (await api.post('/providers/register', fd)).data.data; // Axios handles FormData encoding.
 };
 
 export const getMyProfile = async () => {
@@ -94,7 +94,7 @@ export const resubmitProfile = async (fd) => {
   return (await api.put('/providers/me/resubmit', fd)).data.data;
 };
 
-// admin
+// Admin provider operations.
 export const getProvidersForAdmin = async (status = 'pending') =>
   USE_MOCK
     ? delay(mock.providers.filter((p) => p.verificationStatus === status))
@@ -120,7 +120,7 @@ export const rejectProvider = async (id, reason) => {
   return (await api.patch(`/providers/${id}/reject`, { reason })).data.data;
 };
 
-// categories aur cities ek jaise hain: add karna aur active/inactive (delete nahi, taake purana data na toote)
+// Categories and cities can be activated or deactivated to preserve existing records.
 const makeNamed = (path, store) => ({
   create: async (name) => {
     if (USE_MOCK) {

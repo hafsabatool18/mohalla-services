@@ -48,7 +48,7 @@ export const getBookingById = async (id) => {
     const isProvider = b.provider.user._id === u._id;
     if (!isCustomer && !isProvider && u.role !== 'admin') return fail('This is not your booking');
     const copy = structuredClone(b);
-    // customer ko provider ka phone tab dikhta hai jab provider accept kar le
+    // Show the provider's phone number to the customer after acceptance.
     if (isCustomer && ['pending', 'rejected', 'cancelled'].includes(b.status)) delete copy.provider.user.phone;
     return delay(copy);
   }
@@ -71,7 +71,7 @@ export const updateBookingStatus = async (id, status, reason = '') => {
   return (await api.patch(`/bookings/${id}/status`, { status, reason })).data.data;
 };
 
-// admin: filters status, city (id), from, to (date)
+// Admin filters include status, city ID, and a date range.
 export const getAllBookings = async (params = {}) => {
   if (USE_MOCK) {
     let list = mock.bookings;

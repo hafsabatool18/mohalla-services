@@ -24,16 +24,16 @@ const Login = () => {
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleSubmit = async (e) => {
-    e.preventDefault();                          // page reload na ho
+    e.preventDefault();
     const found = validate(form);
     setErrors(found);
-    if (Object.keys(found).length) return;       // errors dikhao, API call mat karo
+    if (Object.keys(found).length) return;
     setLoading(true);
     try {
       const user = await login(form.email, form.password);
       toast.success(`Welcome ${user.name}`);
       const home = { admin: '/admin', provider: '/provider/dashboard', customer: '/dashboard' };
-      // protected page se aaya tha to wapas wahin, warna role ka home
+      // Return to the requested page, or use the user's role dashboard.
       navigate(location.state?.from?.pathname || home[user.role], { replace: true });
     } catch (err) {
       toast.error(err.response?.data?.message || 'Login failed');
