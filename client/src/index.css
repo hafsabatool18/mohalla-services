@@ -220,6 +220,9 @@
 
 [data-theme='dark'] .faqs-accordion details { border-color: #394542; background: #1F2A2E; }
 [data-theme='dark'] .faqs-accordion details[open] { border-color: #F2A31B; }
+[data-theme='dark'] .faqs-accordion summary,
+[data-theme='dark'] .faqs-accordion summary::after,
+[data-theme='dark'] .faqs-accordion details[open] summary::after { color: #F2A31B; }
 [data-theme='dark'] .faqs-accordion details p { border-color: #394542; color: #C4BDAF; }
 
 @media (max-width: 520px) {
@@ -737,6 +740,7 @@ a.stat-card:hover, .stat-card:hover { transform: translateY(-3px); box-shadow: 0
 [data-theme='dark'] .badge-success { color: #166534; }
 [data-theme='dark'] .badge-error { color: #991B1B; }
 [data-theme='dark'] .btn-primary { color: #fff; }
+[data-theme='dark'] .table thead th { color: #F2A31B; }
 
 /* ---------- 15. Cohesive Mohalla palette and component finish ---------- */
 .site-nav {
@@ -804,6 +808,7 @@ details { background: var(--base-200); border: 1px solid var(--base-300); border
 .dash-aside { background: #F3EBDD; }
 .dash-aside a { border-radius: .65rem; }
 .dash-aside a:hover { background: #E7DDCB; }
+.dash-aside a.bg-primary:hover { background: #0F5C4D; color: #FBF6EA; }
 .dash-aside .bg-primary { background: #0F5C4D; }
 
 [data-theme='dark'] .site-nav { background: #0A453A; }
@@ -813,7 +818,11 @@ details { background: var(--base-200); border: 1px solid var(--base-300); border
 [data-theme='dark'] .service-emoji { background: #394542; }
 [data-theme='dark'] .flow-chip { color: #F5EEDF; background: #394542; }
 [data-theme='dark'] .dash-aside .bg-primary { background: #0F5C4D; }
+[data-theme='dark'] .dash-aside a:not(.bg-primary):hover { background: #263A35; color: #F5EEDF; }
 [data-theme='dark'] .btn-primary { background: #F2A31B; color: #1F2A2E; }
+/* Keep outline actions transparent so their amber label stays visible. */
+[data-theme='dark'] .btn-outline.btn-primary { background: transparent; color: #F2A31B; border-color: #F2A31B; }
+[data-theme='dark'] .btn-outline.btn-primary:hover { background: #263A35; }
 [data-theme='dark'] .footer { background: #141D20; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -881,3 +890,35 @@ details { background: var(--base-200); border: 1px solid var(--base-300); border
 [data-theme='dark'] .contact-form-heading p, [data-theme='dark'] .contact-submit-row > p { color: #C4BDAF; }
 [data-theme='dark'] .contact-form-fields .label-text { color: #F5EEDF; }
 [data-theme='dark'] .contact-form-fields .input, [data-theme='dark'] .contact-form-fields .textarea { border-color: #53615D; color: #F5EEDF; background: #172125; }
+
+.site-nav .relative > .absolute {
+  color: var(--text);
+  background: var(--base-100);
+}
+.site-nav .relative > .absolute button {
+  color: var(--text);
+  background: transparent;
+}
+.site-nav .relative > .absolute button:hover {
+  background: var(--base-200);
+}
+.site-nav .relative > .absolute a { color: var(--primary); }
+[data-theme='dark'] .site-nav .relative > .absolute a { color: #F2A31B; }
+
+.modal-open .modal-box h3 { color: var(--primary); }
+.modal-open .modal-action .btn-error {
+  border-color: var(--primary);
+  color: var(--primary-content);
+  background: var(--primary);
+}
+.modal-open .modal-action .btn-error:hover {
+  border-color: var(--primary-dark);
+  background: var(--primary-dark);
+}
+[data-theme='dark'] .modal-open .modal-box h3 { color: #F2A31B; }
+[data-theme='dark'] .modal-open .modal-action .btn-error {
+  border-color: #F2A31B;
+  color: #1F2A2E;
+  background: #F2A31B;
+}
+[data-theme='dark'] .modal-open .modal-action .btn-error:hover { background: #D98D0C; }
