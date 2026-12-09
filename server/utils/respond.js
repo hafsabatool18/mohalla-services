@@ -1,0 +1,2 @@
+export const ok = (res, data, status = 200) => res.status(status).json({ success: true, data });
+export const okMessage = (res, message, status = 200) => res.status(status).json({ success: true, message });
