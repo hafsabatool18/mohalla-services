@@ -10,12 +10,6 @@ const links = [
   { to: '/', label: 'Home' }, { to: '/search', label: 'Find a Provider' },
   { to: '/about', label: 'About' }, { to: '/contact', label: 'Contact' }, { to: '/help', label: 'FAQs' },
 ];
-// Add role-specific navigation links when needed.
-const roleExtra = {
-  customer: [{ to: '/bookings', label: 'My Bookings' }],
-  provider: [],
-  admin: [],
-};
 const linkClass = ({ isActive }) =>
   isActive ? 'font-bold text-primary border-b-2 border-primary' : 'hover:text-primary';
 
@@ -27,9 +21,9 @@ const Navbar = () => {
   const close = () => setOpen(false);
   const handleLogout = () => { setAskLogout(false); logout(); close(); navigate('/'); };
 
-  // Place the dashboard first and the profile link last for signed-in users.
+  // Keep only the dashboard in the top navigation for signed-in users.
   const items = user
-    ? [{ to: dashboardPath[user.role], label: 'Dashboard' }, ...links, ...roleExtra[user.role], { to: '/profile', label: 'Profile' }]
+    ? [{ to: dashboardPath[user.role], label: 'Dashboard' }, ...links]
     : links;
   const menu = items.map((l) => (
     <li key={l.to}><NavLink to={l.to} end={l.to === '/'} className={linkClass} onClick={close}>{l.label}</NavLink></li>

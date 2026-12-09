@@ -55,14 +55,16 @@ const App = () => (
 
       {/* Customer only */}
       <Route element={<ProtectedRoute roles={['customer']} />}>
-        <Route path='/dashboard' element={<CustomerDashboard />} />
         <Route path='/book/:providerId' element={<BookingForm />} />
-        <Route path='/bookings' element={<MyBookings />} />
       </Route>
     </Route>
 
     {/* Provider and admin dashboard layout */}
     <Route element={<DashboardLayout />}>
+      <Route element={<ProtectedRoute roles={['customer']} />}>
+        <Route path='/dashboard' element={<CustomerDashboard />} />
+        <Route path='/bookings' element={<MyBookings />} />
+      </Route>
       <Route element={<ProtectedRoute roles={['provider']} />}>
         <Route path='/provider/dashboard' element={<ProviderDashboard />} />
         <Route path='/provider/profile' element={<ProviderEditProfile />} />
