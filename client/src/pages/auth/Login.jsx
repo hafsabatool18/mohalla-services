@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
 import FormField from '../../components/FormField';
@@ -19,7 +19,6 @@ const Login = () => {
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
   const navigate = useNavigate();
-  const location = useLocation();
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -33,8 +32,8 @@ const Login = () => {
       const user = await login(form.email, form.password);
       toast.success(`Welcome ${user.name}`);
       const home = { admin: '/admin', provider: '/provider/dashboard', customer: '/dashboard' };
-      // Return to the requested page, or use the user's role dashboard.
-      navigate(location.state?.from?.pathname || home[user.role], { replace: true });
+      // After login, send each role to its dashboard instead of a stale saved route.
+      navigate(home[user.role] || '/', { replace: true });
     } catch (err) {
       toast.error(err.response?.data?.message || 'Login failed');
     } finally {
