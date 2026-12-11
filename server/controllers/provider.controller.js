@@ -101,3 +101,132 @@ export const registerProvider = asyncHandler(async (req, res) => {
   await notifyAdmins(`New provider ${user.name} is waiting for verification`);
   ok(res, { token: signToken(user._id), user }, 201);
 });
+
+// ---------- Provider ka apna profile
+
+const findMine = async (req) => {
+  const provider = await Provider.findOne({ user: req.user._id });
+  if (!provider) throw new AppError('Provider profile not found', 404);
+  return provider;
+};
+
+// Price, description, category aur city update karna
+const applyEdits = async (provider, body) => {
+  const { price, description, category, city } = body;
+
+  if (price !== undefined && price !== '') provider.price = price;
+  if (description !== undefined) provider.description = description;
+
+  if (category) {
+    if (!isId(category) || !(await Category.exists({ _id: category, isActive: true }))) {
+      throw new AppError('Choose a valid service', 400);
+    }
+    provider.category = category;
+  }
+
+  if (city) {
+    if (!isId(city) || !(await City.exists({ _id: city, isActive: true }))) {
+      throw new AppError('Choose a valid city', 400);
+    }
+    provider.city = city;
+  }
+};
+
+export const getMyProfile = asyncHandler(async (req, res) => {
+  const provider = await Provider.findOne({ user: req.user._id }).populate(FULL_POPULATE);
+  if (!provider) throw new AppError('Provider profile not found', 404);
+  ok(res, provider);
+});
+
+export const updateMyProfile = asyncHandler(async (req, res) => {
+  const provider = await findMine(req);
+  await applyEdits(provider, req.body);
+  await provider.save();
+  ok(res, await provider.populate(FULL_POPULATE));
+});
+
+// Rejected profile ko dobara verification ke liye bhejna
+export const resubmitProfile = asyncHandler(async (req, res) => {
+  const provider = await findMine(req);
+
+  if (provider.verificationStatus !== 'rejected') {
+    throw new AppError('Only a rejected profile can be resubmitted', 400);
+  }
+
+  await applyEdits(provider, req.body);
+
+  if (req.body.cnicNumber) provider.cnicNumber = req.body.cnicNumber;
+  if (req.file) provider.cnicImage = await uploadImage(req.file.buffer, 'mohalla/cnic');
+
+  provider.verificationStatus = 'pending';
+  provider.rejectionReason = undefined;
+
+  await provider.save();
+  await notifyAdmins(`${req.user.name} sent the profile again for verification`);
+  ok(res, await provider.populate(FULL_POPULATE));
+});
+
+// ---------- Admin
+
+const STATUSES = ['pending', 'approved', 'rejected'];
+
+export const getProvidersForAdmin = asyncHandler(async (req, res) => {
+  const status = STATUSES.includes(req.query.status) ? req.query.status : 'pending';
+
+  const providers = await Provider.find({ verificationStatus: status })
+    .sort({ createdAt: -1 })
+    .populate(FULL_POPULATE);
+
+  ok(res, providers);
+});
+
+const findForReview = async (id) => {
+  if (!isId(id)) throw new AppError('Provider not found', 404);
+
+  const provider = await Provider.findById(id);
+  if (!provider) throw new AppError('Provider not found', 404);
+
+  return provider;
+};
+
+export const approveProvider = asyncHandler(async (req, res) => {
+  const provider = await findForReview(req.params.id);
+
+  provider.verificationStatus = 'approved';
+  provider.rejectionReason = undefined;
+
+  await provider.save();
+
+  await notify(
+    provider.user,
+    'Your provider profile has been approved',
+    'verification',
+    '/provider/dashboard'
+  );
+
+  ok(res, await provider.populate(FULL_POPULATE));
+});
+
+export const rejectProvider = asyncHandler(async (req, res) => {
+  const reason = typeof req.body.reason === 'string' ? req.body.reason.trim() : '';
+
+  if (reason.length < 3) {
+    throw new AppError('Please write a reason for rejection', 400);
+  }
+
+  const provider = await findForReview(req.params.id);
+
+  provider.verificationStatus = 'rejected';
+  provider.rejectionReason = reason;
+
+  await provider.save();
+
+  await notify(
+    provider.user,
+    `Your profile was rejected: ${reason.slice(0, 120)}`,
+    'verification',
+    '/provider/profile'
+  );
+
+  ok(res, await provider.populate(FULL_POPULATE));
+});
