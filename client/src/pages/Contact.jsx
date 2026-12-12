@@ -54,7 +54,7 @@ const Contact = () => {
             <FormField as='textarea' label='Message' name='message' rows={5} value={form.message} onChange={handleChange} error={errors.message} />
           </div>
           <div className='contact-submit-row'>
-            <Button type='submit' className='contact-submit'>Send message <span aria-hidden='true'>→</span></Button>
+            <Button type='submit' className='contact-submit'>Send message</Button>
           </div>
         </form>
       </div>
