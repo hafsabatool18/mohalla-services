@@ -2,7 +2,7 @@
 import nodemailer from 'nodemailer';
 
 export default async function sendEmail({ to, subject, text }) {
-  // 1. HTTPS API (Brevo): Render free par bhi chalta hai
+  // 1. HTTPS API (Brevo): works on the free Render plan too
   if (process.env.BREVO_API_KEY) {
     const res = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
@@ -26,7 +26,7 @@ export default async function sendEmail({ to, subject, text }) {
     return;
   }
 
-  // 2. Koi email setting nahi: link log mein print
+  // 2. No email settings: print the link in the logs instead
   if (!process.env.EMAIL_HOST) {
     console.log(`[DEV EMAIL] To: ${to} | ${subject} | ${text}`);
     return;
