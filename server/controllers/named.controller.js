@@ -10,7 +10,7 @@ export const makeNamedController = (Model, label) => ({
   }),
 
   create: asyncHandler(async (req, res) => {
-    const item = await Model.create({ name: req.body.name }); // duplicate par 409 'name already exists'
+    const item = await Model.create({ name: req.body.name }); // A duplicate name returns 409 'name already exists'
     ok(res, item, 201);
   }),
 
