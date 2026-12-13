@@ -55,7 +55,7 @@ const About = () => (
         <h2>Explore Services</h2>
         <p>Discover services available in your neighborhood.</p>
       </div>
-      <Link to='/search' className='about-basic-cta-button'>Explore Services <span aria-hidden='true'>→</span></Link>
+      <Link to='/search' className='about-basic-cta-button'>Explore Services</Link>
     </section>
   </div>
 );

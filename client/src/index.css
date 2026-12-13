@@ -131,6 +131,8 @@
 [data-theme='dark'] .about-basic-cta { background: #263438; }
 [data-theme='dark'] .about-why-card h2,
 [data-theme='dark'] .about-card-cream h3 { color: #F5EEDF; }
+[data-theme='dark'] .about-label { color: var(--about-marigold); }
+[data-theme='dark'] .about-card-cream p { color: #C4BDAF; }
 
 /* FAQs page styles */
 .faqs-page {
@@ -344,6 +346,12 @@ table { border-collapse: collapse; }
 .tab:hover { background: var(--base-200); }
 .tab-active { background: var(--primary); color: #fff; }
 .tab-active:hover { background: var(--primary); }
+.tabs { flex-wrap: wrap; }
+.tab { white-space: nowrap; }
+@media (max-width: 640px) {
+  .tabs.tabs-boxed { display: grid; grid-template-columns: repeat(auto-fit, minmax(5.5rem, 1fr)); width: 100%; }
+  .tab { text-align: center; padding: .55rem .25rem; font-size: .9rem; }
+}
 
 .modal { display: none; }
 .modal-open {
@@ -890,6 +898,7 @@ details { background: var(--base-200); border: 1px solid var(--base-300); border
 [data-theme='dark'] .contact-form-heading p, [data-theme='dark'] .contact-submit-row > p { color: #C4BDAF; }
 [data-theme='dark'] .contact-form-fields .label-text { color: #F5EEDF; }
 [data-theme='dark'] .contact-form-fields .input, [data-theme='dark'] .contact-form-fields .textarea { border-color: #53615D; color: #F5EEDF; background: #172125; }
+[data-theme='dark'] .contact-form-step { color: #F2A31B; }
 
 .site-nav .relative > .absolute {
   color: var(--text);
