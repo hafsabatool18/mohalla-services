@@ -6,42 +6,42 @@ Browsers: Chrome on desktop, Chrome on a phone (or the 375 px device view).
 
 ## Automated checks
 
-| Check | Command (in the server folder) | Result |
-| --- | --- | --- |
-| Model rules | `npm run rules` | |
-| API smoke test (run `npm run seed` first, server running) | `npm run smoke` | |
+| Check                                                       | Command (in the server folder) | Result              |
+| ----------------------------------------------------------- | ------------------------------ | ------------------- |
+| Model rules                                                 | `npm run rules`              | 21 passed, 0 failed |
+| API smoke test (run `npm run seed` first, server running) | `npm run smoke`              | 44 passed, 0 failed |
 
 ## Manual test cases
 
-| ID | Feature | Steps | Expected | Mode | Result | Tester |
-| --- | --- | --- | --- | --- | --- | --- |
-| T01 | Register | Naya email, valid data | Account bane, login ho | | | |
-| T02 | Register | Wohi email dobara | Email already registered | | | |
-| T03 | Register | Phone 12345 | Field ke saath error | | | |
-| T04 | Login | Sahi email aur password | Dashboard khule | | | |
-| T05 | Login | Ghalat password | Invalid email or password | | | |
-| T06 | Login | Deactivated user | Your account has been deactivated | | | |
-| T07 | Session | Page refresh | Login bana rahe | | | |
-| T08 | Logout | Logout dabao | Token hat jaye, protected page par login | | | |
-| T09 | Role | Customer se /admin | Home par bhej do, API 403 | | | |
-| T10 | Search | Naam, category, city, sort | List sahi badle | | | |
-| T11 | Provider register | Valid CNIC image | Pending, admin ko notification | | | |
-| T12 | Provider register | PDF ya 2 MB se badi file | Error message | | | |
-| T13 | Admin verify | Approve | Provider search mein aaye | | | |
-| T14 | Admin verify | Reject bina reason, phir reason ke saath | Reason zaroori, provider ko dikhe | | | |
-| T15 | Provider | Rejected profile resubmit | Dobara pending | | | |
-| T16 | Booking | Purani tareekh, phir kal ki | 400, phir pending booking | Local API | PASS | Member 3 |
-| T17 | Booking | Provider accept | Customer ko phone dikhe | Local API | PASS | Member 3 |
-| T18 | Booking | Customer API se accepted bheje | 400 Cannot change booking | Local API | PASS | Member 3 |
-| T19 | Booking | accepted, in_progress, completed, confirmed | Har step theek, history bane | Local API | PASS | Member 3 |
-| T20 | Booking | Pending mein cancel | Confirm dialog, cancelled | Local API | PASS | Member 3 |
-| T21 | Review | Confirmed booking par 5 star | Provider ki rating badle | | | |
-| T22 | Review | Usi booking par dobara | You have already reviewed this booking | | | |
-| T23 | Complaint | Resolve bina note, phir note ke saath | Note zaroori, phir resolved | | | |
-| T24 | Notification | Booking ke baad | Bell ka count badle, mark all read se 0 | | | |
-| T25 | Admin stats | Dashboard ke numbers | Data se match | | | |
-| T26 | Admin users | User deactivate | Wo login na kar sake, apna account deactivate nahi hota | | | |
-| T27 | Responsive | 375 px par har page | Menu, forms, tables theek | | | |
-| T28 | Password reset | Forgot, link, naya password | Naye password se login | | | |
-| T29 | Live site | Poori journey phone par | Sab chale | | | |
-| T30 | Smoke test | npm run smoke | 0 failed | | | |
+| ID  | Feature           | Steps                                              | Expected                                                   | Mode      | Result | Tester |
+| --- | ----------------- | -------------------------------------------------- | ---------------------------------------------------------- | --------- | ------ | ------ |
+| T01 | Register          | Use a new email and valid details                  | Account is created and the user is logged in               | Local API | PASS   | Hafsa  |
+| T02 | Register          | Use an email that already exists                   | Message: Email already registered                          | Local API | PASS   | Hafsa  |
+| T03 | Register          | Enter phone number 12345                           | Error shown next to the field                              | Local API | PASS   | Hafsa  |
+| T04 | Login             | Correct email and password                         | Dashboard opens                                            | Local API | PASS   | Hafsa  |
+| T05 | Login             | Wrong password                                     | Message: Invalid email or password                         | Local API | PASS   | Hafsa  |
+| T06 | Login             | Deactivated user                                   | Message: Your account has been deactivated                 | Local API | PASS   | Hafsa  |
+| T07 | Session           | Refresh the page after login                       | User stays logged in                                       | Local API | PASS   | Hafsa  |
+| T08 | Logout            | Click Logout                                       | Token is removed, protected pages go to Login              | Local API | PASS   | Hafsa  |
+| T09 | Roles             | Customer opens an admin page                       | Redirected away from the page                              | Local API | PASS   | Hafsa  |
+| T10 | Search            | Search by name, category, city and sort            | The list changes correctly                                 |           |        |        |
+| T11 | Provider register | Register with a valid CNIC image                   | Profile is pending verification                            |           |        |        |
+| T12 | Provider register | Upload a PDF or a file over 2 MB                   | Error message is shown                                     |           |        |        |
+| T13 | Admin verify      | Approve a pending provider                         | Provider appears in search                                 |           |        |        |
+| T14 | Admin verify      | Reject without a reason, then with a reason        | Reason is required, provider sees it                       |           |        |        |
+| T15 | Provider          | Resubmit a rejected profile                        | Status becomes pending again                               |           |        |        |
+| T16 | Booking           | Use a past date, then a future date                | Error first, then a pending booking                        | Local API | PASS   | Kousar |
+| T17 | Booking           | Provider accepts the booking                       | Customer can now see the provider phone                    | Local API | PASS   | Kousar |
+| T18 | Booking           | Send an invalid status change through the API      | Error: Cannot change booking                               | Local API | PASS   | Kousar |
+| T19 | Booking           | accepted, in progress, completed, confirmed        | Each step works and history is recorded                    | Local API | PASS   | Kousar |
+| T20 | Booking           | Cancel a pending booking                           | Confirm dialog, then status cancelled                      | Local API | PASS   | Kousar |
+| T21 | Review            | Review a confirmed booking with 5 stars            | Provider rating is updated                                 |           |        |        |
+| T22 | Review            | Review the same booking again                      | Error: You have already reviewed this booking              |           |        |        |
+| T23 | Complaint         | Resolve without a note, then with a note           | Note is required, then status resolved                     |           |        |        |
+| T24 | Notifications     | Make a booking, then check the bell                | Count increases, Mark all read sets it to 0                |           |        |        |
+| T25 | Admin stats       | Open the admin dashboard                           | Numbers match the data                                     |           |        |        |
+| T26 | Admin users       | Deactivate a user                                  | That user cannot log in, own account cannot be deactivated |           |        |        |
+| T27 | Responsive        | Open every page at 375 px width                    | Menu, forms and tables work                                | Local API | PASS   | Hafsa  |
+| T28 | Password reset    | Forgot password, open the link, set a new password | Login works with the new password                          | Local API | PASS   | Hafsa  |
+| T29 | Live site         | Full journey on the deployed site, on a phone      | Everything works                                           |           |        |        |
+| T30 | Smoke test        | `npm run smoke`                                  | 0 failed                                                   |           |        |        |
