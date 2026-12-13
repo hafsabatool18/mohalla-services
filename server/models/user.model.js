@@ -38,18 +38,18 @@ const userSchema = new mongoose.Schema({
   resetTokenExpiry: { type: Date, select: false },
 }, { timestamps: true });
 
-// save se pehle password hash karo (sirf tab jab password badla ho)
+// Hash the password before saving (only when it changed)
 userSchema.pre('save', async function () {
   if (!this.isModified('password')) return;
   this.password = await bcrypt.hash(this.password, 10);
 });
 
-// login ke waqt: entered password ka hash se muqabla
+// At login: compare the entered password with the hash
 userSchema.methods.matchPassword = function (entered) {
   return bcrypt.compare(entered, this.password);
 };
 
-// response mein kabhi password ya reset token nahi jayega
+// The password and reset token are never sent in a response
 userSchema.set('toJSON', {
   transform: (doc, ret) => {
     delete ret.password;

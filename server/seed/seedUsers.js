@@ -14,6 +14,6 @@ export default async function seedUsers() {
   const zubairU = await make('Zubair Raza', 'rejected@mohalla.pk', '03005555555', 'provider');
   const kamran = await make('Kamran Butt', 'kamran@mohalla.pk', '03006666666', 'customer', false);
 
-  // baaki seed files isi naam se ye users lengi
+  // The other seed files look these users up by these names
   return { admin, ayesha, bilalU, usmanU, hinaU, zubairU, kamran };
 }

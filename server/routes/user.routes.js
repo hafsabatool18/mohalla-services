@@ -4,7 +4,7 @@ import { getUsers, toggleUserStatus } from '../controllers/user.controller.js';
 
 const router = Router();
 
-router.use(protect, authorize('admin')); // is file ke saare routes sirf admin ke
+router.use(protect, authorize('admin')); // Every route in this file is admin only
 router.get('/', getUsers);
 router.patch('/:id/status', toggleUserStatus);
 

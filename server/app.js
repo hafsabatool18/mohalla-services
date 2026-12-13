@@ -16,7 +16,7 @@ import { notFound, errorHandler } from './middleware/error.js';
 
 const app = express();
 
-app.set('trust proxy', 1); // Render ke proxy ke peeche asli IP (rate limit ke liye)
+app.set('trust proxy', 1); // Use the real client IP behind Render's proxy (needed for rate limiting)
 app.use(helmet());
 const origins = (process.env.CLIENT_URL || 'http://localhost:5173').split(',').map((s) => s.trim());
 app.use(cors({ origin: origins }));

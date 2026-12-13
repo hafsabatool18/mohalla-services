@@ -8,7 +8,7 @@ export const getNotifications = asyncHandler(async (req, res) => {
   ok(res, notes);
 });
 
-// bell ka badge: frontend ye har 30 second mein poochta hai
+// Bell badge: the front end polls this every 30 seconds
 export const getUnreadCount = asyncHandler(async (req, res) => {
   const count = await Notification.countDocuments({ user: req.user._id, isRead: false });
   ok(res, { count });

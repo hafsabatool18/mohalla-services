@@ -11,7 +11,7 @@ export default async function seedCatalog({ users }) {
   ]);
   const cities = await City.insertMany([{ name: 'Rawalpindi' }, { name: 'Islamabad' }, { name: 'Lahore' }]);
 
-  // naam se id nikalne ke chhote helpers
+  // Small helpers to get an id from a name
   const cat = (name) => cats.find((c) => c.name === name)._id;
   const city = (name) => cities.find((c) => c.name === name)._id;
 
@@ -30,6 +30,6 @@ export default async function seedCatalog({ users }) {
       cnicImage: CNIC_IMG, verificationStatus: 'rejected', rejectionReason: 'CNIC image is not clear' },
   ]);
 
-  // baaki seed files ko ye chahiye (booking ko provider, trust ko category waghera)
+  // The other seed files need these (bookings need providers, trust data needs categories, etc.)
   return { cat, city, bilal, usman, hina, zubair };
 }

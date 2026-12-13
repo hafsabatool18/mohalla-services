@@ -39,10 +39,10 @@ export const getProviders = asyncHandler(async (req, res) => {
   if (isId(category)) filter.category = category;
   if (isId(city)) filter.city = city;
 
-  // deactivate kiye hue users ke providers search mein nahi aate
+  // Providers whose user account is deactivated are not shown in search
   filter.user = { $nin: await User.distinct('_id', { role: 'provider', isActive: false }) };
 
-  // naam ya description se search
+  // Search by provider name or description
   if (typeof search === 'string' && search.trim()) {
     const pattern = new RegExp(escapeRegex(search.trim()), 'i');
     const byName = await User.distinct('_id', { role: 'provider', isActive: true, name: pattern });
@@ -50,7 +50,7 @@ export const getProviders = asyncHandler(async (req, res) => {
   }
 
   const sorts = { price_low: { price: 1 }, price_high: { price: -1 } };
-  const order = { ...(sorts[sort] || { avgRating: -1, reviewCount: -1 }), _id: 1 }; // _id: pages ki tarteeb pakki
+  const order = { ...(sorts[sort] || { avgRating: -1, reviewCount: -1 }), _id: 1 }; // _id keeps the page order stable
 
   const [providers, total] = await Promise.all([
     Provider.find(filter)
@@ -72,7 +72,7 @@ export const getProviderById = asyncHandler(async (req, res) => {
   if (!provider || !provider.user.isActive) throw new AppError('Provider not found', 404);
 
   const data = provider.toObject();
-  data.user = { _id: data.user._id, name: data.user.name }; // isActive bahar nahi jata
+  data.user = { _id: data.user._id, name: data.user.name }; // isActive is not exposed in the response
   ok(res, data);
 });
 
@@ -102,7 +102,7 @@ export const registerProvider = asyncHandler(async (req, res) => {
   ok(res, { token: signToken(user._id), user }, 201);
 });
 
-// ---------- Provider ka apna profile
+// ---------- Provider's own profile
 
 const findMine = async (req) => {
   const provider = await Provider.findOne({ user: req.user._id });
@@ -110,7 +110,7 @@ const findMine = async (req) => {
   return provider;
 };
 
-// Price, description, category aur city update karna
+// Update price, description, category and city
 const applyEdits = async (provider, body) => {
   const { price, description, category, city } = body;
 
@@ -145,7 +145,7 @@ export const updateMyProfile = asyncHandler(async (req, res) => {
   ok(res, await provider.populate(FULL_POPULATE));
 });
 
-// Rejected profile ko dobara verification ke liye bhejna
+// Send a rejected profile for verification again
 export const resubmitProfile = asyncHandler(async (req, res) => {
   const provider = await findMine(req);
 

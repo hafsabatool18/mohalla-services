@@ -61,6 +61,6 @@ export const updateComplaint = asyncHandler(async (req, res) => {
   }
   if (typeof resolutionNote === 'string') complaint.resolutionNote = resolutionNote;
 
-  await complaint.save(); // resolved par note ka rule model khud lagata hai
+  await complaint.save(); // The model enforces the resolution note rule when the status is resolved
   ok(res, await complaint.populate(POPULATE));
 });

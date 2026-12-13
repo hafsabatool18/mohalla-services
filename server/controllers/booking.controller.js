@@ -11,7 +11,7 @@ const loadBooking = (id) => Booking.findById(id).populate(BOOKING_POPULATE);
 const sameId = (a, b) => String(a) === String(b);
 const statusFilter = (status) => (STATUSES.includes(status) ? { status } : {});
 
-// status badalne par doosre bande ko jane wala message
+// Message sent to the other person when the status changes
 const MESSAGES = {
   accepted: () => 'Your booking has been accepted',
   rejected: () => 'Your booking was rejected',
@@ -25,7 +25,7 @@ export const createBooking = asyncHandler(async (req, res) => {
   const { providerId, problem, address, preferredDate } = req.body;
   if (typeof providerId !== 'string') throw new AppError('Provider not found', 404);
 
-  // sirf approved provider, aur uska user active ho
+  // Only an approved provider with an active user can be booked
   const provider = await Provider.findOne({ _id: providerId, verificationStatus: 'approved' }).populate('user', 'isActive');
   if (!provider || !provider.user?.isActive) throw new AppError('Provider not found', 404);
 
@@ -70,7 +70,7 @@ export const getBookingById = asyncHandler(async (req, res) => {
   if (!isCustomer && !isProvider && req.user.role !== 'admin') throw new AppError('This is not your booking', 403);
 
   const data = booking.toObject();
-  // customer ko provider ka phone tab dikhta hai jab provider accept kar le
+  // The customer sees the provider's phone only after the provider accepts
   if (isCustomer && ['pending', 'rejected', 'cancelled'].includes(booking.status)) delete data.provider.user.phone;
   ok(res, data);
 });
@@ -93,7 +93,7 @@ export const updateBookingStatus = asyncHandler(async (req, res) => {
   const changes = { status };
   if (reason) changes.cancelReason = String(reason).trim().slice(0, 300);
 
-  // purana status bhi shart hai: beech mein kisi ne badal diya to update nahi hoga
+  // The old status is part of the filter: if someone changed it meanwhile, nothing is updated
   const updated = await Booking.findOneAndUpdate(
     { _id: booking._id, status: booking.status },
     { $set: changes, $push: { statusHistory: { status, changedBy: req.user._id } } },
@@ -106,7 +106,7 @@ export const updateBookingStatus = asyncHandler(async (req, res) => {
   ok(res, await loadBooking(booking._id));
 });
 
-// admin: filters status, city (id), from, to (tareekh)
+// Admin: filters are status, city (id), from and to (dates)
 export const getAllBookings = asyncHandler(async (req, res) => {
   const { status, city, from, to } = req.query;
   const filter = { ...statusFilter(status) };

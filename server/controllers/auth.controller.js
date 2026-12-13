@@ -11,7 +11,7 @@ const clientUrl = () => (process.env.CLIENT_URL || 'http://localhost:5173').spli
 
 export const register = asyncHandler(async (req, res) => {
   const { name, email, password, phone } = req.body;
-  // role body se nahi liya jata, hamesha customer
+  // The role is never read from the body, it is always customer
   const user = await User.create({ name, email, password, phone, role: 'customer' });
   ok(res, { token: signToken(user._id), user }, 201);
 });
@@ -35,7 +35,7 @@ export const updateProfile = asyncHandler(async (req, res) => {
   const { name, phone } = req.body;
   if (name !== undefined) req.user.name = name;
   if (phone !== undefined) req.user.phone = phone;
-  await req.user.save(); // model ke rules (naam ki lambai, phone ka format) yahan bhi lagte hain
+  await req.user.save(); // Model rules (name length, phone format) apply here as well
   ok(res, req.user);
 });
 
@@ -59,7 +59,7 @@ export const forgotPassword = asyncHandler(async (req, res) => {
       }
     }
   }
-  // email ho ya na ho, jawab ek hi, taake koi email ka pata na laga sake
+  // Same response whether the email exists or not, so nobody can discover registered emails
   okMessage(res, 'If this email exists, a reset link has been sent');
 });
 
@@ -74,7 +74,7 @@ export const resetPassword = asyncHandler(async (req, res) => {
   }).select('+password +resetToken +resetTokenExpiry');
   if (!user) throw new AppError('Reset link is invalid or has expired', 400);
 
-  user.password = password; // save par model khud bcrypt se hash kar dega
+  user.password = password; // The model hashes the password with bcrypt on save
   user.resetToken = undefined;
   user.resetTokenExpiry = undefined;
   await user.save();

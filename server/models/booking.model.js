@@ -3,7 +3,7 @@ import { STATUSES } from '../utils/booking.status.js';
 
 const { ObjectId } = mongoose.Schema.Types;
 
-// har badlaw ka record: kya status bana, kis ne badla, kab
+// Record of every change: the new status, who changed it, and when
 const historySchema = new mongoose.Schema({
   status: { type: String, enum: STATUSES, required: true },
   changedBy: { type: ObjectId, ref: 'User', required: true },

@@ -10,6 +10,6 @@ const notificationSchema = new mongoose.Schema({
   isRead: { type: Boolean, default: false },
 }, { timestamps: true });
 
-notificationSchema.index({ user: 1, isRead: 1, createdAt: -1 });   // bell ki unread ginti tez
+notificationSchema.index({ user: 1, isRead: 1, createdAt: -1 });   // Fast unread count for the bell
 
 export default mongoose.model('Notification', notificationSchema);

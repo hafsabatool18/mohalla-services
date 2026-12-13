@@ -24,7 +24,7 @@ export const createReview = asyncHandler(async (req, res) => {
     booking: booking._id,
     customer: req.user._id,
     provider: booking.provider,
-    rating: stars, // 1 se 5 aur poora number hone ka rule model ka hai
+    rating: stars, // The model enforces a whole number from 1 to 5
     comment,
   });
   await recalculateRating(booking.provider);
@@ -41,13 +41,13 @@ export const getProviderReviews = asyncHandler(async (req, res) => {
   ok(res, reviews);
 });
 
-// is booking ka review, nahi hai to data null (frontend ye dekh kar form dikhata hai)
+// Review of this booking, or data null if there is none (the front end shows the form when it is null)
 export const getBookingReview = asyncHandler(async (req, res) => {
   const review = await Review.findOne({ booking: req.params.bookingId }).populate('customer', 'name');
   ok(res, review);
 });
 
-// admin: frontend ko provider ka { _id, name } chahiye
+// Admin: the front end needs the provider as { _id, name }
 export const getAllReviews = asyncHandler(async (req, res) => {
   const reviews = await Review.find()
     .sort({ createdAt: -1 })

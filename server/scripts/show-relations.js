@@ -1,6 +1,6 @@
 import 'dotenv/config';
 import connectDB from '../config/db.js';
-// populate ke liye in models ka register hona zaroori hai
+// These models must be registered for populate to work
 import '../models/user.model.js';
 import '../models/category.model.js';
 import '../models/city.model.js';
@@ -16,10 +16,10 @@ const show = (title, data) => {
 const run = async () => {
   await connectDB();
 
-  // 1. populate ke BAGHAIR: sirf ids
+  // 1. WITHOUT populate: only ids
   show('Booking without populate', await Booking.findOne({ status: 'confirmed' }).lean());
 
-  // 2. populate ke SAATH: ids ki jagah asli data (ek level andar tak)
+  // 2. WITH populate: real data instead of ids (one level deep)
   const booking = await Booking.findOne({ status: 'confirmed' })
     .populate('customer', 'name email')
     .populate({
@@ -33,7 +33,7 @@ const run = async () => {
     });
   show('Booking with populate', booking);
 
-  // 3. review: customer aur provider ka naam
+  // 3. review: customer and provider names
   const review = await Review.findOne()
     .populate('customer', 'name')
     .populate({ path: 'provider', populate: { path: 'user', select: 'name' } });

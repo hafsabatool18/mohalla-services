@@ -19,7 +19,7 @@ const models = [User, Category, City, Provider, Booking, Review, Complaint, Noti
 const run = async () => {
   await connectDB();
 
-  // shared database par ghalti se seed na chal jaye
+  // Prevent running the seed on the shared database by mistake
   if (mongoose.connection.name === 'mohalla' && !process.argv.includes('--shared')) {
     console.log('This is the shared database. Run: node seed/seed.js --shared');
     process.exit(1);

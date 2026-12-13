@@ -2,15 +2,15 @@ import axios from 'axios';
 
 const api = axios.create({ baseURL: import.meta.env.VITE_API_URL });
 
-// har request ke saath token Authorization header mein jata hai
+// Send the token with every request
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token');
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
 
-// token ghalat ya purana ho (401) to logout karke login par bhejo.
-// login, register aur /auth/me ki apni 401 ko nahi chhedte (wo apna message dikhate hain).
+// If the token is wrong or expired (401), log out and go to the login page.
+// Login, register and /auth/me keep their own 401 handling so they can show their own errors.
 const OWN_401 = ['/auth/login', '/auth/register', '/auth/me'];
 api.interceptors.response.use(
   (response) => response,

@@ -11,7 +11,7 @@ import {
 
 const router = Router();
 
-router.use(protect); // is file ke saare routes ke liye login zaroori
+router.use(protect); // Every route in this file requires login
 router.post('/', authorize('customer'), createBooking);
 router.get('/my', authorize('customer'), getMyBookings);
 router.get('/provider', authorize('provider'), getProviderBookings);

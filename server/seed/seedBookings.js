@@ -36,8 +36,8 @@ export default async function seedBookings({ users, bilal, usman }) {
   const b6 = await make(usman, users.usmanU, 'confirmed', 'Wiring repair', 'G-10, Islamabad', days(-8));
   const b7 = await make(bilal, users.bilalU, 'confirmed', 'Pipe leakage under basin', 'Commercial Market, Rawalpindi', days(-10));
 
-  // Member 4 ki seedTrust in bookings ko is tarteeb (index) se leti hai:
-  // [0] pending, [1] accepted, [2] in_progress, [3] completed (shikayat),
-  // [4] confirmed bina review ke, [5] confirmed (Usman ka review), [6] confirmed (Bilal ka review)
+  // seedTrust uses these bookings in this order (by index):
+  // [0] pending, [1] accepted, [2] in_progress, [3] completed (complaint),
+  // [4] confirmed without review, [5] confirmed (Usman review), [6] confirmed (Bilal review)
   return [b1, b2, b3, b4, b5, b6, b7];
 }

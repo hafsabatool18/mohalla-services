@@ -11,7 +11,7 @@ const getToken = (req) => {
 export const protect = asyncHandler(async (req, res, next) => {
   const token = getToken(req);
   if (!token) throw new AppError('Please login first', 401);
-  const decoded = jwt.verify(token, process.env.JWT_SECRET); // ghalat ya expired token par error handler 401 deta hai
+  const decoded = jwt.verify(token, process.env.JWT_SECRET); // A wrong or expired token makes the error handler return 401
   const user = await User.findById(decoded.id);
   if (!user) throw new AppError('User no longer exists', 401);
   if (!user.isActive) throw new AppError('Your account has been deactivated', 403);
@@ -32,7 +32,7 @@ export const optionalAuth = asyncHandler(async (req, res, next) => {
       const user = await User.findById(decoded.id);
       if (user && user.isActive) req.user = user;
     } catch {
-      // kharab token ho to usay public maan lo
+      // An invalid token is treated as a public request
     }
   }
   next();

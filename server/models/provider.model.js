@@ -13,13 +13,13 @@ const providerSchema = new mongoose.Schema({
     required: [true, 'CNIC number is required'],
     match: [/^[0-9]{5}-[0-9]{7}-[0-9]$/, 'CNIC format: 12345-1234567-1'],
   },
-  cnicImage: { type: String, required: [true, 'CNIC image is required'] },   // Cloudinary ka URL (Module 3)
+  cnicImage: { type: String, required: [true, 'CNIC image is required'] },   // Cloudinary URL
   verificationStatus: { type: String, enum: ['pending', 'approved', 'rejected'], default: 'pending' },
   rejectionReason: { type: String, trim: true },
   avgRating: { type: Number, default: 0, min: 0, max: 5 },
   reviewCount: { type: Number, default: 0, min: 0 },
 }, { timestamps: true });
 
-// Search aksar category + city + approved par hoti hai, is liye in teeno par index
+// Search usually filters by category, city and approved, so these three are indexed
 providerSchema.index({ category: 1, city: 1, verificationStatus: 1 });
 export default mongoose.model('Provider', providerSchema);

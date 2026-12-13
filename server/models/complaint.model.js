@@ -23,7 +23,7 @@ const complaintSchema = new mongoose.Schema({
     type: String,
     trim: true,
     default: '',
-    // resolved karne ke liye note zaroori
+    // A note is required to resolve
     required: [function () { return this.status === 'resolved'; }, 'A resolution note is required to resolve a complaint'],
   },
 }, { timestamps: true });

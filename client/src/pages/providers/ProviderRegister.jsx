@@ -49,7 +49,7 @@ const ProviderRegister = () => {
     fd.append('cnicImage', file);
     setLoading(true);
     try {
-      saveAuth(await registerProvider(fd));          // seedha login ho jata hai
+      saveAuth(await registerProvider(fd));          // Log the new provider in right away
       toast.success('Registered! Your profile is under review');
       navigate('/provider/profile');
     } catch (err) {
