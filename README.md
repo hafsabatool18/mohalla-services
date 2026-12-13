@@ -1,49 +1,67 @@
 # Mohalla Services
 
-MERN web app jahan customers apne ilaqe ke plumber, electrician jaise service providers dhoond kar book karte, track karte aur rate karte hain.
+A MERN web application where customers can find, book, track, and review local service providers such as plumbers and electricians.
 
 ## Live
 
-- Website: `<Vercel ka address>`
-- API: `<Render ka address>/api/health`
+- Website: `<Vercel URL>`
+- API: `<Render URL>/api/health`
 - GitHub: https://github.com/hafsabatool18/mohalla-services
 
-## Demo logins (password sab ka 123456)
+## Demo Logins
+
+Password for all accounts: `123456`
 
 - Admin: admin@mohalla.pk
 - Customer: customer@mohalla.pk
 - Provider: provider@mohalla.pk
 
-Render ka free server idle rehne par so jata hai, pehli request mein ek minute lag sakta hai.
+The free Render server may go to sleep after a period of inactivity. The first request may take up to a minute to respond.
 
-## Tech stack
+## Tech Stack
 
-React (Vite), React Router, Axios, React Hot Toast, plain CSS (custom stylesheet), Node.js, Express, MongoDB Atlas aur Mongoose, JWT aur bcrypt, Cloudinary, Render aur Vercel.
+React (Vite), React Router, Axios, React Hot Toast, plain CSS (custom stylesheet), Node.js, Express, MongoDB Atlas, Mongoose, JWT, bcrypt, Cloudinary, Render, and Vercel.
 
-## Roles
+## User Roles
 
-Customer, Provider, Admin. Customer aur Provider dono user ki qismein hain.
+- Customer
+- Provider
+- Admin
 
-## Folders
+Customers and Providers are both types of users, but they have different responsibilities and features.
 
-client (React), server (controllers, routes, models, middleware, utils, seed), docs (API aur testing).
+## Project Structure
 
-## Local par chalana
+- `client` – React frontend
+- `server` – Backend, including controllers, routes, models, middleware, utilities, and seed files
+- `docs` – API documentation and testing documentation
 
-1. server folder mein npm install, .env.example ko .env banao aur MONGO_URI, JWT_SECRET bharo.
-2. server mein npm run seed (demo data), phir npm run dev. Shared database "mohalla" par seed ke liye: `node seed/seed.js --shared`
-3. client folder mein npm install, .env.example ko .env banao (VITE_API_URL=http://localhost:5000/api, VITE_USE_MOCK=false), phir npm run dev.
+## Running the Project Locally
 
-## Environment variables
+1. Open the `server` folder and run `npm install`. Copy `.env.example` to `.env` and provide your `MONGO_URI` and `JWT_SECRET`.
+2. In the `server` folder, run `npm run seed` to insert demo data. Then run `npm run dev`. To seed the shared `mohalla` database, use:
+   `node seed/seed.js --shared`
+3. Open the `client` folder and run `npm install`. Copy `.env.example` to `.env` and set:
+   - `VITE_API_URL=http://localhost:5000/api`
+   - `VITE_USE_MOCK=false`
 
-Server: PORT, NODE_ENV, MONGO_URI, JWT_SECRET, JWT_EXPIRES_IN, CLIENT_URL, CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET, EMAIL_* aur BREVO_API_KEY (optional).
+   Then run `npm run dev`.
 
-Client: VITE_API_URL, VITE_USE_MOCK.
+## Environment Variables
 
-## Docs
+**Server:**
 
-API ki list: docs/API.md. Testing: docs/TESTING.md.
+`PORT`, `NODE_ENV`, `MONGO_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL`, `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, `CLOUDINARY_API_SECRET`, `EMAIL_*`, and optional `BREVO_API_KEY`.
+
+**Client:**
+
+`VITE_API_URL`, `VITE_USE_MOCK`.
+
+## Documentation
+
+- API documentation: `docs/API.md`
+- Testing documentation: `docs/TESTING.md`
 
 ## Team
 
-<4 naam, roll number, GitHub username>
+`<Add the names, roll numbers, and GitHub usernames of all four team members>`
