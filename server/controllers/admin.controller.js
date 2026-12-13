@@ -19,7 +19,7 @@ export const getStats = asyncHandler(async (req, res) => {
       Booking.find().sort({ createdAt: -1 }).limit(5).populate(BOOKING_POPULATE),
     ]);
 
-  // [{ _id: 'pending', count: 1 }, ...] se { pending: 1, ... }
+  // Turn [{ _id: 'pending', count: 1 }, ...] into { pending: 1, ... }
   const bookingsByStatus = Object.fromEntries(byStatus.map((s) => [s._id, s.count]));
   ok(res, { totalCustomers, totalProviders, pendingVerifications, openComplaints, totalReviews, bookingsByStatus, recentBookings });
 });

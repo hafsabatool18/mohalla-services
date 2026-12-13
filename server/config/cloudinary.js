@@ -2,7 +2,7 @@ import { v2 as cloudinary } from 'cloudinary';
 
 const PLACEHOLDER = 'https://placehold.co/400x250?text=CNIC';
 
-// file ka memory buffer Cloudinary ko bhejta hai aur uska URL wapas deta hai
+// Send the file buffer to Cloudinary and return its URL
 export function uploadImage(buffer, folder) {
   return new Promise((resolve, reject) => {
     if (!process.env.CLOUDINARY_CLOUD_NAME) {

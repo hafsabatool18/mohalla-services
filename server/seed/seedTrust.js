@@ -12,7 +12,7 @@ export default async function seedTrust({ users, bilal, usman, bookings }) {
     { booking: bilalJob._id, customer: users.ayesha._id, provider: bilal._id, rating: 4, comment: 'Fixed the leak quickly' },
   ]);
 
-  // provider ki average rating aur ginti theek karo
+  // Fix the provider's average rating and review count
   for (const p of [bilal, usman]) {
     const rs = await Review.find({ provider: p._id });
     p.reviewCount = rs.length;

@@ -140,6 +140,6 @@ const run = async () => {
 };
 
 run().catch((err) => {
-  console.error('Smoke test crashed (server chal raha hai?):', err.message);
+  console.error('Smoke test crashed (is the server running?):', err.message);
   process.exit(1);
 });

@@ -1,10 +1,10 @@
-// populate ke liye ye models registered hone chahiye
+// These models must be registered for populate to work
 import '../models/user.model.js';
 import '../models/category.model.js';
 import '../models/city.model.js';
 import '../models/provider.model.js';
 
-// customer ka naam, provider ki tafseel (CNIC ke baghair)
+// Customer name and provider details (without CNIC)
 export const BOOKING_POPULATE = [
   { path: 'customer', select: 'name' },
   {

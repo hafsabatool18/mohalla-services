@@ -19,7 +19,7 @@ const bad = (label, why) => { failed += 1; console.log(`FAIL  ${label}: ${why}`)
 const accept = async (label, doc) => {
   try { await doc.validate(); ok(label); } catch (err) { bad(label, err.message); }
 };
-// ghalat data reject hona chahiye, aur isi field par
+// Wrong data must be rejected, and on this exact field
 const reject = async (label, doc, field) => {
   try {
     await doc.validate();
@@ -61,13 +61,13 @@ const run = async () => {
   await reject('complaint: missing subject', new Complaint({ complainant: id(), description: 'Some long description' }), 'subject');
   await reject('notification: bad type', new Notification({ user: id(), message: 'Hi', type: 'sms' }), 'type');
 
-  // yahan se database chhoota hai
+  // From here on the database is touched
   await connectDB();
-  await User.init();                                     // unique index bana ho
+  await User.init();                                     // Make sure the unique index exists
   await User.deleteMany({ email: 'dup@example.com' });
   await User.create({ ...user, email: 'dup@example.com' });
   try {
-    await User.create({ ...user, email: 'DUP@example.com' });   // lowercase ho kar wahi email
+    await User.create({ ...user, email: 'DUP@example.com' });   // Same email once lowercased
     bad('user: duplicate email', 'second user with same email was saved');
   } catch (err) {
     if (err.code === 11000) ok('user: duplicate email rejected'); else bad('user: duplicate email', err.message);

@@ -8,10 +8,10 @@ const categorySchema = new mongoose.Schema({
     minlength: [2, 'Name is too short'],
     maxlength: [40, 'Name is too long'],
   },
-  isActive: { type: Boolean, default: true },   // delete nahi, band karte hain (soft delete)
+  isActive: { type: Boolean, default: true },   // Deactivate instead of deleting (soft delete)
 }, { timestamps: true });
 
-// Plumber aur plumber ek hi naam maane jayen
+// Plumber and plumber count as the same name
 categorySchema.index({ name: 1 }, { unique: true, collation: { locale: 'en', strength: 2 } });
 
 export default mongoose.model('Category', categorySchema);

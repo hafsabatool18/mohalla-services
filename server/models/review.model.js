@@ -16,6 +16,6 @@ const reviewSchema = new mongoose.Schema({
   comment: { type: String, trim: true, maxlength: [500, 'Comment is too long'], default: '' },
 }, { timestamps: true });
 
-reviewSchema.index({ provider: 1, createdAt: -1 });   // provider ke naye reviews pehle
+reviewSchema.index({ provider: 1, createdAt: -1 });   // Newest reviews of a provider first
 
 export default mongoose.model('Review', reviewSchema);
