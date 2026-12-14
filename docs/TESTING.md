@@ -35,12 +35,17 @@ Browsers: Chrome on desktop, Chrome on a phone (or the 375 px device view).
 | T18 | Booking           | Send an invalid status change through the API      | Error: Cannot change booking                               | Local API | PASS   | Kousar |
 | T19 | Booking           | accepted, in progress, completed, confirmed        | Each step works and history is recorded                    | Local API | PASS   | Kousar |
 | T20 | Booking           | Cancel a pending booking                           | Confirm dialog, then status cancelled                      | Local API | PASS   | Kousar |
-| T21 | Review            | Review a confirmed booking with 5 stars            | Provider rating is updated                                 |           |        |        |
-| T22 | Review            | Review the same booking again                      | Error: You have already reviewed this booking              |           |        |        |
-| T23 | Complaint         | Resolve without a note, then with a note           | Note is required, then status resolved                     |           |        |        |
-| T24 | Notifications     | Make a booking, then check the bell                | Count increases, Mark all read sets it to 0                |           |        |        |
-| T25 | Admin stats       | Open the admin dashboard                           | Numbers match the data                                     |           |        |        |
-| T26 | Admin users       | Deactivate a user                                  | That user cannot log in, own account cannot be deactivated |           |        |        |
+| T21 | Review            | Review a confirmed booking with 5 stars            | Provider rating is updated                                 |
+Local API   | PASS |  Dua   |  
+| T22 | Review            | Review the same booking again                      | Error: You have already reviewed this booking              |
+Local API   | PASS |  Dua   |      
+| T23 | Complaint         | Resolve without a note, then with a note           | Note is required, then status resolved                     |
+Local API   | PASS |  Dua   |        
+| T24 | Notifications     | Make a booking, then check the bell                | Count increases, Mark all read sets it to 0                |
+Local API   | PASS |  Dua   |
+| T25 | Admin stats       | Open the admin dashboard                           | Numbers match the data                                     |
+Local API   | PASS |  Dua   |        
+| T26 | Admin users       | Deactivate a user                                  | That user cannot log in, own account cannot be deactivated |Local API   | PASS | Dua    |
 | T27 | Responsive        | Open every page at 375 px width                    | Menu, forms and tables work                                | Local API | PASS   | Hafsa  |
 | T28 | Password reset    | Forgot password, open the link, set a new password | Login works with the new password                          | Local API | PASS   | Hafsa  |
 | T29 | Live site         | Full journey on the deployed site, on a phone      | Everything works                                           |           |        |        |
