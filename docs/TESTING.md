@@ -44,4 +44,4 @@ Browsers: Chrome on desktop, Chrome on a phone (or the 375 px device view).
 | T27 | Responsive        | Open every page at 375 px width                    | Menu, forms and tables work                                | Local API | PASS   | Hafsa  |
 | T28 | Password reset    | Forgot password, open the link, set a new password | Login works with the new password                          | Local API | PASS   | Hafsa  |
 | T29 | Live site         | Full journey on the deployed site, on a phone      | Everything works                                           |           |        |        |
-| T30 | Smoke test        | `npm run smoke`                                  | 0 failed                                                   |           |        |        |
+| T30 | Smoke test        | `npm run smoke`                                  | 0 failed                                                   | Local API | PASS   | Hafsa  |
