@@ -21,7 +21,7 @@ const NotificationList = () => {
       await markAllRead();
       toast.success('All notifications marked as read');
       reload();
-    } catch (err) {
+    } catch {
       toast.error('Could not update notifications');
     }
   };

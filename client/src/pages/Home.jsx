@@ -57,21 +57,12 @@ const Home = () => {
   return (
     <div>
       {/* Hero and search */}
-      <section className='hero'>
-        <span className='hero-float' style={{ top: '18%', left: '8%' }}>&#128295;</span>
-        <span className='hero-float' style={{ top: '55%', left: '4%' }}>&#9889;</span>
-        <span className='hero-float' style={{ top: '20%', right: '7%' }}>&#127912;</span>
-        <span className='hero-float' style={{ top: '58%', right: '5%' }}>&#10052;&#65039;</span>
-        <div className='hero-inner'>
+      <section className='hero hero-home'>
+        <div className='hero-inner hero-home-inner'>
           <span className='hero-pill fade-up'>&#127968; Your neighbourhood, your trusted experts</span>
           <h1 className='fade-up-2'>Find trusted plumbers, electricians and more near you</h1>
           <p className='hero-sub fade-up-2'>Verified providers, clear prices and real reviews.</p>
-          <div className='hero-chips fade-up-3'>
-            <span className='hero-chip'>&#9989; Verified</span>
-            <span className='hero-chip'>&#128176; Clear prices</span>
-            <span className='hero-chip'>&#11088; Real reviews</span>
-          </div>
-          <form onSubmit={handleSearch} className='hero-search fade-up-3 bg-base-100 text-base-content rounded-lg p-4 grid gap-3 md:grid-cols-3 text-left'>
+          <form onSubmit={handleSearch} className='hero-search hero-home-search fade-up-3 text-left'>
             <FormField as='select' label='Service' name='category' value={category} onChange={(e) => setCategory(e.target.value)}>
               <option value=''>All services</option>
               {(cats.data || []).map((c) => <option key={c._id} value={c._id}>{c.name}</option>)}
@@ -84,6 +75,14 @@ const Home = () => {
           </form>
           {user && <p className='mt-6'><Link to={dashboardPath[user.role]} className='btn btn-light'>&#128202; Go to my dashboard</Link></p>}
         </div>
+        <aside className='hero-steps fade-up-3' aria-label='How it works'>
+          {steps.map((step) => (
+            <div className='hero-step' key={step.n}>
+              <span className='hero-step-icon' aria-hidden='true'>{step.icon}</span>
+              <div><h2>{step.title}</h2><p>{step.text}</p></div>
+            </div>
+          ))}
+        </aside>
       </section>
 
       {/* Popular services */}
