@@ -797,6 +797,7 @@ a.stat-card:hover, .stat-card:hover { transform: translateY(-3px); box-shadow: 0
 .site-nav a.text-primary { color: #F2A31B; border-color: #F2A31B; }
 .site-nav a:hover, .site-nav .btn-ghost:hover { color: #F2A31B; }
 .site-nav .btn-primary { color: #1F2A2E; }
+.site-nav .btn-primary:hover { background: #0F5C4D; color: #F2A31B; }
 .site-nav .btn-outline { background: #0A453A; color: #FBF6EA; border-color: #FBF6EA; }
 .site-nav .btn-outline:hover { background: #F2A31B; color: #1F2A2E; border-color: #F2A31B; }
 .site-nav :focus-visible { outline-color: #F2A31B; }
