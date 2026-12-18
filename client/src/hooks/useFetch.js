@@ -11,7 +11,11 @@ const useFetch = (fetcher, deps = []) => {
     setError('');
     return fetcher()
       .then(setData)
-      .catch((err) => setError(err.response?.data?.message || 'Something went wrong'))
+      .catch((err) => setError(err.response?.data?.message || (
+        err.code === 'ECONNABORTED' || !err.response
+          ? 'We could not connect just now. Please check your internet connection and try again.'
+          : 'Something went wrong. Please try again.'
+      )))
       .finally(() => setLoading(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);

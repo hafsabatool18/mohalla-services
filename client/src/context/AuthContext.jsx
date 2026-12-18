@@ -21,7 +21,7 @@ export const AuthProvider = ({ children }) => {
     setUser(user);
     return user;
   };
-  const login = async (email, password) => saveAuth(await loginUser(email, password));
+  const login = async (email, password, config) => saveAuth(await loginUser(email, password, config));
   const register = async (form) => saveAuth(await registerUser(form));
   const logout = () => { localStorage.removeItem('token'); setUser(null); };
 

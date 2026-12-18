@@ -3,6 +3,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useAuth } from '../../context/AuthContext';
 import FormField from '../../components/FormField';
+import PasswordField from '../../components/PasswordField';
+import AuthLayout from '../../components/AuthLayout';
 import Button from '../../components/Button';
 import { emailOk } from '../../utils/validators';
 
@@ -13,44 +15,81 @@ const validate = (f) => {
   return e;
 };
 
+const demos = [
+  { label: 'Customer', email: 'customer@mohalla.pk' },
+  { label: 'Provider', email: 'provider@mohalla.pk' },
+  { label: 'Admin', email: 'admin@mohalla.pk' },
+];
+
 const Login = () => {
   const [form, setForm] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
+  const [connectionError, setConnectionError] = useState(false);
+  const [loginAttempt, setLoginAttempt] = useState(0);
   const { login } = useAuth();
   const navigate = useNavigate();
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const fillDemo = (email) => { setForm({ email, password: '123456' }); setErrors({}); };
+
+  const attemptLogin = async () => {
+    const controller = new AbortController();
+    const requestTimeout = setTimeout(() => controller.abort(), 30000);
+    setLoginAttempt((attempt) => attempt + 1);
+    setConnectionError(false);
+    setLoading(true);
+    try {
+      const user = await login(form.email, form.password, { signal: controller.signal });
+      toast.success(`Welcome ${user.name}`);
+      const home = { admin: '/admin', provider: '/provider/dashboard', customer: '/dashboard' };
+      // After login, send each role to its dashboard instead of a stale saved route.
+      navigate(home[user.role] || '/', { replace: true });
+    } catch (err) {
+      const message = err.response?.data?.message || '';
+      const networkFailure = !err.response || err.code === 'ECONNABORTED'
+        || /ENOTFOUND|ECONN|ETIMEDOUT|getaddrinfo|network error/i.test(message);
+      if (networkFailure) setConnectionError(true);
+      else toast.error(message || 'Login failed');
+    } finally {
+      clearTimeout(requestTimeout);
+      setLoading(false);
+    }
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     const found = validate(form);
     setErrors(found);
     if (Object.keys(found).length) return;
-    setLoading(true);
-    try {
-      const user = await login(form.email, form.password);
-      toast.success(`Welcome ${user.name}`);
-      const home = { admin: '/admin', provider: '/provider/dashboard', customer: '/dashboard' };
-      // After login, send each role to its dashboard instead of a stale saved route.
-      navigate(home[user.role] || '/', { replace: true });
-    } catch (err) {
-      toast.error(err.response?.data?.message || 'Login failed');
-    } finally {
-      setLoading(false);
-    }
+    await attemptLogin();
   };
 
   return (
-    <form onSubmit={handleSubmit} noValidate className='max-w-sm mx-auto mt-10 card bg-base-100 shadow p-6 space-y-3'>
-      <h1 className='text-2xl font-bold'>Login</h1>
-      <FormField label='Email' name='email' type='email' value={form.email} onChange={handleChange} error={errors.email} />
-      <FormField label='Password' name='password' type='password' value={form.password} onChange={handleChange} error={errors.password} />
-      <Button type='submit' loading={loading} className='w-full'>Login</Button>
-      <Link to='/reset-password' className='link text-sm'>Forgot password?</Link>
-      <p className='text-sm'>New here? <Link to='/register' className='link'>Create an account</Link></p>
-      <p className='text-xs text-gray-600'>Demo: customer@mohalla.pk, provider@mohalla.pk, admin@mohalla.pk (password 123456)</p>
-    </form>
+    <AuthLayout title='Welcome back' subtitle='Login to book trusted providers near you.'>
+      <p className='auth-demo-label'>Try a demo account</p>
+      <div className='demo-chips'>
+        {demos.map((d) => (
+          <button key={d.email} type='button' onClick={() => fillDemo(d.email)}
+            className={`demo-chip ${form.email === d.email ? 'active' : ''}`}>{d.label}</button>
+        ))}
+      </div>
+      <form onSubmit={handleSubmit} noValidate className='auth-form'>
+        <FormField label='Email' name='email' type='email' value={form.email} onChange={handleChange} error={errors.email} />
+        <PasswordField label='Password' name='password' value={form.password} onChange={handleChange} error={errors.password} />
+        <Button resetKey={loginAttempt} type='submit' loading={loading} loadingMode='connection' className='w-full'>Login</Button>
+        {connectionError && (
+          <div className='login-connection-error' role='alert'>
+            <span>Check your internet connection and try again.</span>
+            <button type='button' className='link' onClick={attemptLogin}>Try again</button>
+          </div>
+        )}
+        <div className='auth-links auth-links-split'>
+          <Link to='/reset-password' className='link'>Forgot password?</Link>
+          <span>New here? <Link to='/register' className='link'>Create an account</Link></span>
+        </div>
+      </form>
+    </AuthLayout>
   );
 };
 
