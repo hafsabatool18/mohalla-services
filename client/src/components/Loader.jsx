@@ -25,7 +25,7 @@ const Loader = ({ showConnectionHint = true }) => {
     <div className={`app-loader app-loader-stage-${stage}`} role='status' aria-live='polite' aria-atomic='true'>
       {stage < 2 && <span className='loading loading-spinner loading-lg text-primary' aria-hidden='true' />}
       {stage === 1 && <span className='loader-message'>Still loading, please wait.</span>}
-      {stage === 2 && <p className='loader-message'>This is taking longer than expected. Please check your internet connection and try again.</p>}
+      {stage === 2 && <p className='loader-message'>This is taking longer than expected. Please check your connection and try again.</p>}
     </div>
   );
 };
