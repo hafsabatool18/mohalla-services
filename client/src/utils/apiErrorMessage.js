@@ -7,7 +7,7 @@ const apiErrorMessage = (error, fallback = 'Something went wrong. Please try aga
     || (error?.isAxiosError && !error?.response)
     || NETWORK_ERROR_PATTERN.test(serverMessage);
 
-  if (networkFailure) return 'Check your internet connection and try again.';
+  if (networkFailure) return 'Check your connection and try again.';
   return serverMessage || fallback;
 };
 

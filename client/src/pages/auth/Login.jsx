@@ -80,7 +80,7 @@ const Login = () => {
         <Button resetKey={loginAttempt} type='submit' loading={loading} loadingMode='connection' className='w-full'>Login</Button>
         {connectionError && (
           <div className='login-connection-error' role='alert'>
-            <span>Check your internet connection and try again.</span>
+            <span>Check your connection and try again.</span>
             <button type='button' className='link' onClick={attemptLogin}>Try again</button>
           </div>
         )}

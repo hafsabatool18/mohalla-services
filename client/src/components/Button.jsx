@@ -48,7 +48,7 @@ const Button = ({ children, loading = false, loadingMode = 'default', resetKey =
         {children}
       </button>
       {loading && loadingStage === 1 && <span className='button-loading-note' role='status'>Still loading, please wait.</span>}
-      {loading && loadingStage === 2 && loadingMode !== 'connection' && <span className='button-loading-note' role='status'>Please check your internet connection and try again.</span>}
+      {loading && loadingStage === 2 && loadingMode !== 'connection' && <span className='button-loading-note' role='status'>Please check your connection and try again.</span>}
     </span>
   );
 };

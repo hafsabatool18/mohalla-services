@@ -13,7 +13,7 @@ const useFetch = (fetcher, deps = []) => {
       .then(setData)
       .catch((err) => setError(err.response?.data?.message || (
         err.code === 'ECONNABORTED' || !err.response
-          ? 'We could not connect just now. Please check your internet connection and try again.'
+          ? 'We could not connect just now. Please check your connection and try again.'
           : 'Something went wrong. Please try again.'
       )))
       .finally(() => setLoading(false));
