@@ -137,13 +137,13 @@ const Home = () => {
             <h3>&#129489; For customers</h3>
             <p className='panel-intro'>Get your home problems solved without the phone-call hassle.</p>
             <ul className='ticks'>{forCustomer.map((t) => <li key={t}>{t}</li>)}</ul>
-            {!user && <Link to='/register' className='btn btn-primary mt-3'>Create customer account</Link>}
+            {!user && <Link to='/register' className='btn btn-primary home-join-button mt-3'>Create customer account</Link>}
           </div>
           <div className='panel panel-provider'>
             <h3>&#128119; For service providers</h3>
             <p className='panel-intro'>Reach more customers and grow your reputation.</p>
             <ul className='ticks'>{forProvider.map((t) => <li key={t}>{t}</li>)}</ul>
-            {!user && <Link to='/provider/register' className='btn btn-primary mt-3'>Join as a provider</Link>}
+            {!user && <Link to='/provider/register' className='btn btn-primary home-join-button mt-3'>Join as a provider</Link>}
           </div>
         </div>
       </section>

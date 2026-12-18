@@ -1,36 +1,62 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import toast from 'react-hot-toast';
 import { getProviders, getCategories, getCities } from '../../services/providerService';
 import FormField from '../../components/FormField';
 import ProviderCard from '../../components/ProviderCard';
 import Button from '../../components/Button';
 import Loader from '../../components/Loader';
 import EmptyState from '../../components/EmptyState';
+import useOnlineStatus from '../../hooks/useOnlineStatus';
 
 const LIMIT = 9;
 
 const Search = () => {
   const [params, setParams] = useSearchParams();
-  const [data, setData] = useState({ providers: [], total: 0 });
+  const [result, setResult] = useState({ key: null, data: { providers: [], total: 0 } });
   const [categories, setCategories] = useState([]);
   const [cities, setCities] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [requestError, setRequestError] = useState('');
+  const [retryCount, setRetryCount] = useState(0);
+  const online = useOnlineStatus();
+  const offline = !online;
+  const queryKey = params.toString();
+  const loading = result.key !== queryKey;   // Still loading until the results for the current filters arrive.
+  const data = result.data;
 
   useEffect(() => {                             // Load filter options once.
-    getCategories().then(setCategories);
-    getCities().then(setCities);
+    getCategories().then(setCategories).catch(() => {});
+    getCities().then(setCities).catch(() => {});
   }, []);
 
   useEffect(() => {                             // Reload results when filters change.
-    setLoading(true);
+    let ignore = false;
     getProviders(Object.fromEntries(params))
-      .then(setData)
-      .catch(() => toast.error('Could not load providers'))
-      .finally(() => setLoading(false));
-  }, [params]);
+      .then((d) => {
+        if (ignore) return;
+        setResult({ key: queryKey, data: d });
+        setRequestError('');
+      })
+      .catch(() => {
+        if (ignore) return;
+        setRequestError('We could not load providers just now. Please check your connection and try again.');
+      });
+
+    return () => {
+      ignore = true;
+    };
+  }, [params, queryKey, retryCount]);
+
+  useEffect(() => {
+    if (!loading || requestError) return undefined;
+    const wait = offline ? 15000 : 60000;
+    const timer = setTimeout(() => {
+      setRequestError('We could not load providers just now. Please check your connection and try again.');
+    }, wait);
+    return () => clearTimeout(timer);
+  }, [loading, offline, queryKey, retryCount, requestError]);
 
   const updateFilter = (key, value) => {
+    setRequestError('');
     const next = new URLSearchParams(params);
     if (value) next.set(key, value); else next.delete(key);
     if (key !== 'page') next.set('page', 1);    // Reset pagination when a filter changes.
@@ -64,7 +90,16 @@ const Search = () => {
         </FormField>
       </div>
 
-      {loading ? <Loader /> : data.providers.length === 0 ? (
+      {requestError ? (
+        <div className='search-error' role='alert'>
+          <p>{requestError}</p>
+          <Button onClick={() => {
+            setRequestError('');
+            setResult((current) => ({ ...current, key: null }));
+            setRetryCount((count) => count + 1);
+          }}>Try again</Button>
+        </div>
+      ) : loading ? <Loader showConnectionHint={false} /> : data.providers.length === 0 ? (
         <EmptyState message='No providers found. Try a different search.' />
       ) : (
         <div className='grid gap-4 md:grid-cols-2 lg:grid-cols-3'>

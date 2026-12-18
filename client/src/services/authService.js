@@ -4,14 +4,14 @@ import { USE_MOCK, delay, fail, mockUser, uid } from './helpers';
 
 const safe = ({ password, ...u }) => u; // Never return the password.
 
-export const loginUser = async (email, password) => {
+export const loginUser = async (email, password, config) => {
   if (USE_MOCK) {
     const u = mock.users.find((x) => x.email === email.toLowerCase() && x.password === password);
     if (!u) return fail('Invalid email or password');
     if (!u.isActive) return fail('Your account has been deactivated');
     return delay({ token: `mock-${u._id}`, user: safe(u) });
   }
-  return (await api.post('/auth/login', { email, password })).data.data;
+  return (await api.post('/auth/login', { email, password }, config)).data.data;
 };
 
 export const registerUser = async (form) => {
