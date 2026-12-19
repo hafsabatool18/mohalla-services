@@ -15,12 +15,6 @@ const validate = (f) => {
   return e;
 };
 
-const demos = [
-  { label: 'Customer', email: 'customer@mohalla.pk' },
-  { label: 'Provider', email: 'provider@mohalla.pk' },
-  { label: 'Admin', email: 'admin@mohalla.pk' },
-];
-
 const Login = () => {
   const [form, setForm] = useState({ email: '', password: '' });
   const [errors, setErrors] = useState({});
@@ -31,8 +25,6 @@ const Login = () => {
   const navigate = useNavigate();
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
-  const fillDemo = (email) => { setForm({ email, password: '123456' }); setErrors({}); };
-
   const attemptLogin = async () => {
     const controller = new AbortController();
     const requestTimeout = setTimeout(() => controller.abort(), 30000);
@@ -67,13 +59,6 @@ const Login = () => {
 
   return (
     <AuthLayout title='Welcome back' subtitle='Login to book trusted providers near you.'>
-      <p className='auth-demo-label'>Try a demo account</p>
-      <div className='demo-chips'>
-        {demos.map((d) => (
-          <button key={d.email} type='button' onClick={() => fillDemo(d.email)}
-            className={`demo-chip ${form.email === d.email ? 'active' : ''}`}>{d.label}</button>
-        ))}
-      </div>
       <form onSubmit={handleSubmit} noValidate className='auth-form'>
         <FormField label='Email' name='email' type='email' value={form.email} onChange={handleChange} error={errors.email} />
         <PasswordField label='Password' name='password' value={form.password} onChange={handleChange} error={errors.password} />

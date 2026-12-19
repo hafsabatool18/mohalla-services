@@ -31,7 +31,7 @@ const providerContent = {
 const AuthLayout = ({ title, subtitle, children, audience = 'login' }) => {
   const content = audience === 'provider' ? providerContent : customerContent;
   return (
-  <div className={`auth-page auth-page-${audience}`}>
+  <div className={`auth-page auth-page-${audience}`} data-auth-page>
     <aside className='auth-side'>
       <div>
         <p className='auth-tagline'>{audience === 'login' ? 'Find trusted plumbers, electricians and more near you' : content.tagline}</p>
