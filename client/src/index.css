@@ -1005,6 +1005,7 @@ details { background: var(--base-200); border: 1px solid var(--base-300); border
    15. LOGIN AND REGISTER PAGES
    ========================================================== */
 .auth-page { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); min-height: 36rem; }
+[data-auth-page] { margin-bottom: -3rem; }
 .auth-side {
   display: flex; flex-direction: column; justify-content: space-between; gap: 2rem;
   padding: 2.25rem 2rem; background: #0F5C4D; color: #FBF6EA;
